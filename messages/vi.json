@@ -12,16 +12,30 @@
     "fileReadFailed": "Đọc tệp thất bại",
     "unrecognizedLangCodes": "Mã ngôn ngữ không nhận dạng được: {codes}",
     "ignoredLangCodes": "Đã bỏ qua các mã ngôn ngữ không nhận dạng được: {codes}",
+    "ignoredSourceLangCodes": "Đã bỏ qua các mã ngôn ngữ đích trùng với ngôn ngữ nguồn: {codes}",
     "partialExportFailed": "Xuất một số ngôn ngữ thất bại: {items}",
     "userGuide": "Hướng Dẫn Sử Dụng",
-    "apiKeyPrivacy": "Chỉ được lưu trong trình duyệt này, không bao giờ đồng bộ lên máy chủ.",
+    "apiKeyPrivacy": "Khóa được lưu trong trình duyệt này và gửi đến dịch vụ đã chọn. Nếu dùng máy chủ trung chuyển, máy chủ đó cũng nhận khóa và văn bản.",
     "dragAndDropText": "Nhấp hoặc kéo tệp vào đây để tải lên",
+    "dropFilesHere": "Thả tệp vào đây",
+    "uploadFile": "Tải lên",
     "supportedFormats": "Định dạng hỗ trợ:",
+    "unsupportedFileFormat": "Định dạng tệp không được hỗ trợ: {files} (định dạng hỗ trợ: {formats})",
     "configuration": "Cấu hình",
     "operation": "Thao tác",
     "optional": "Tùy chọn",
     "pleaseWait": "Vui lòng đợi...",
-    "pasteUploadContent": "Hoặc nhập/dán văn bản vào đây",
+    "batchProcessing": "Đang xử lý {current}/{total}: {fileName}",
+    "batchResult": "Đã xử lý xong lô. Đã xuất {exported}/{total} tệp.",
+    "browserDownloadRequested": "Đã gửi tới trình duyệt để tải xuống: {fileName}",
+    "emptyResult": "Đã xử lý xong. Kết quả trống.",
+    "loadExample": "Tải ví dụ",
+    "fileEncoding": "Bảng mã tệp",
+    "resetDefaults": "Khôi phục mặc định",
+    "selectPreset": "Chọn cài đặt sẵn",
+    "lineCount": "{count} dòng",
+    "apiKey": "Khóa API",
+    "pasteUploadContent": "Nhập hoặc dán văn bản, hoặc kéo thả tệp vào đây",
     "example": "Ví dụ",
     "sourceLanguage": "Ngôn ngữ nguồn",
     "targetLanguage": "Ngôn ngữ đích",
@@ -77,7 +91,7 @@
     "sameLanguageTarget": "Ngôn ngữ nguồn và đích giống nhau; đích tự động điều chỉnh thành",
     "sameLanguageSource": "Ngôn ngữ nguồn và đích giống nhau; nguồn tự động điều chỉnh thành",
     "enterApiKey": "Nhập khóa API hoặc chuyển sang API Miễn phí.",
-    "enterApiUrl": "Vui lòng cấu hình URL API trong \"Thêm cài đặt Provider\".",
+    "enterApiUrl": "Vui lòng cấu hình URL API trong \"Cài đặt dịch vụ dịch thuật\".",
     "serviceUnavailable": "Tạm thời không thể kết nối {service} — hãy kiểm tra mạng và địa chỉ dịch vụ, thử lại sau hoặc chuyển sang dịch vụ dịch khác.",
     "serviceUnavailableSwitched": "Tạm thời không thể kết nối {service} — đã tự động chuyển sang {fallback}. Hãy kiểm tra rồi chọn lại trong cài đặt nếu bạn muốn tiếp tục dùng.",
     "noFileUploaded": "Vui lòng tải tệp lên trước.",
@@ -85,13 +99,15 @@
     "noSourceText": "Vui lòng nhập hoặc dán văn bản.",
     "textExtracted": "Đã trích xuất văn bản, ",
     "sourceArea": "Khu vực đầu vào",
-    "resultArea": "Khu vực kết quả",
     "translationMode": "Chế độ dịch",
     "textProcessed": "Xử lý hoàn tất",
     "updateCount": "Mục đã cập nhật",
     "startProcess": "Bắt đầu",
     "result": "Kết quả",
     "exportSettingTooltip": "Xuất cấu hình ra tệp",
+    "exportSettingsShare": "Xuất cài đặt để chia sẻ",
+    "exportSettingsBackup": "Sao lưu kèm thông tin xác thực",
+    "exportSettingsBackupWarning": "Tệp này chứa khóa API và cài đặt kết nối dưới dạng văn bản thuần. Hãy giữ tệp ở nơi riêng tư.",
     "importSettingTooltip": "Nhập cấu hình từ tệp",
     "exportSettingSuccess": "Đã xuất cài đặt",
     "exportSettingError": "Xuất thất bại, vui lòng thử lại",
@@ -102,6 +118,13 @@
     "removeCharsAfterTranslationTooltip": "Tự động xóa các ký tự được chỉ định sau khi dịch (phân tách bằng dấu cách)",
     "search": "Tìm kiếm",
     "noMatches": "Không có công cụ phù hợp",
+    "selectAllSupported": "Chọn tất cả ngôn ngữ được hỗ trợ ({count})",
+    "zipMultiLanguage": "Tải xuống dưới dạng một ZIP",
+    "zipMultiLanguageTooltip": "Ở chế độ đa ngôn ngữ, gói tất cả bản dịch của tệp này vào một ZIP. Tránh việc trình duyệt chặn một loạt lượt tải riêng lẻ; mỗi tệp nguồn một ZIP.",
+    "zipExported": "Đã xuất ZIP: {fileName} ({count} tệp)",
+    "zipExportedToFolder": "Đã lưu vào {dir}: {fileName} (ZIP, {count} tệp)",
+    "zipTooLarge": "Đầu ra ước tính khoảng {size} MB, vượt giới hạn đóng gói {limit} MB — sẽ tải từng tệp riêng lẻ. Trình duyệt có thể chặn nhiều lượt tải xuống; hãy cho phép tải nhiều tệp cho trang này hoặc đặt thư mục xuất.",
+    "zipExportFailed": "Xuất ZIP thất bại, và lưu từng tệp cũng thất bại: {error}",
     "clearAll": "Xóa tất cả",
     "cancel": "Hủy",
     "apply": "Áp dụng",
@@ -115,7 +138,7 @@
     "requestTimeoutSec": "Thời gian chờ",
     "requestTimeoutSecTooltip": "Thời gian chờ tối đa mỗi yêu cầu (giây). LLM suy nghĩ mất nhiều thời gian hơn; khuyến nghị 180 giây trở lên.",
     "customExportFilename": "Mẫu tên tệp xuất",
-    "customExportFilenameTooltip": "'{'name'}' = tên tệp gốc, '{'lang'}' = ngôn ngữ, '{'ext'}' = phần mở rộng, '{'date'}' = ngày, '{'time'}' = thời gian; ở chế độ đa ngôn ngữ, '{'lang'}' được thêm tự động để tránh trùng tên",
+    "customExportFilenameTooltip": "'{'name'}' = tên tệp gốc, '{'lang'}' = mã ngôn ngữ, '{'langName'}' = tên ngôn ngữ (dấu cách và dấu ngoặc được thay bằng dấu gạch dưới), '{'ext'}' = phần mở rộng, '{'date'}' = ngày, '{'time'}' = thời gian; ở chế độ đa ngôn ngữ, '{'lang'}' được thêm tự động để tránh trùng tên. Tên ngôn ngữ không phải mã ISO nên máy chủ phương tiện có thể không tự nhận diện được ngôn ngữ — hãy dùng '{'lang'}' khi cần.",
     "partialFailureTitle": "{count} dòng dịch thất bại",
     "partialFailureDesc": "Các dòng đó vẫn giữ nguyên văn bản gốc nên cấu trúc tệp còn nguyên vẹn. Thử lại chỉ gửi lại chúng, phần còn lại lấy từ bộ nhớ đệm.",
     "partialFailureWhy": "Hay gặp ở dịch vụ miễn phí và tự dựng — thường không phải do cấu hình của bạn.",
@@ -135,7 +158,7 @@
     "apiStatusFailed": "Kết nối thất bại",
     "apiStatusTimeout": "Hết thời gian kết nối",
     "testConnection": "Kiểm tra kết nối",
-    "moreProviderSettings": "Thêm cài đặt Provider",
+    "translationServiceSettings": "Cài đặt dịch vụ dịch thuật",
     "format": "Định dạng",
     "formatTooltip": "Định dạng: xóa dòng trống và khoảng trắng đầu/cuối",
     "resultToSource": "Kết quả ➔ Nguồn",
@@ -178,14 +201,12 @@
     "errorHint429": "Vượt quá giới hạn yêu cầu, vui lòng thử lại sau",
     "errorHint456": "Đã hết hạn mức dịch của kỳ này",
     "errorHint5xx": "Lỗi máy chủ, vui lòng thử lại sau",
-    "errorHintRelay": "Lỗi mạng (có thể do CORS) — hãy bật \"Chuyển tiếp API\" trong \"Thêm cài đặt Provider\"",
-    "errorHintRelay403": "API trả về 403 Forbidden — hãy bật \"Chuyển tiếp API\" trong \"Thêm cài đặt Provider\"",
+    "errorHintRelay": "Lỗi mạng (có thể do CORS) — hãy bật \"Chuyển tiếp API\" trong \"Cài đặt dịch vụ dịch thuật\"",
+    "errorHintRelay403": "API trả về 403 Forbidden — hãy bật \"Chuyển tiếp API\" trong \"Cài đặt dịch vụ dịch thuật\"",
     "errorHintCors": "Không thể kết nối tới địa chỉ này — hãy kiểm tra địa chỉ và xem dịch vụ có cho phép yêu cầu khác nguồn (CORS) hay không. Cổng tự dựng và mô hình cục bộ phải tự bật, hoặc dùng Chuyển tiếp API của riêng bạn",
     "errorHintGeminiKey": "Không thể kết nối Gemini: hãy kiểm tra mạng trước (một số mạng không thể truy cập trực tiếp dịch vụ Google). Nếu mạng bình thường, từ 19/06/2026 Google từ chối các API key không giới hạn — hãy tạo lại key trong AI Studio (mặc định đã giới hạn) hoặc thêm giới hạn Gemini API cho key cũ trong Google Cloud Console",
     "rateLimitCooldown": "Đạt giới hạn yêu cầu — tạm dừng một lát rồi tự động thử lại",
     "faqHeading": "Câu hỏi thường gặp",
-    "homeIndexEyebrow": "Mục lục",
-    "homeCategoryEyebrow": "{n} danh mục",
     "openNavigation": "Mở điều hướng",
     "goHome": "Về trang chủ",
     "primaryNav": "Điều hướng chính",
@@ -197,15 +218,31 @@
     "selectLanguage": "Chọn ngôn ngữ",
     "noMatchFound": "Không có kết quả",
     "backToTop": "Lên đầu trang",
-    "exportOptions": "Tùy chọn xuất"
+    "exportOptions": "Tùy chọn xuất",
+    "searchToolsPlaceholder": "Tìm công cụ hoặc định dạng (SRT, Markdown, JSON)...",
+    "quickJump": "Chuyển nhanh",
+    "recentTools": "Dùng gần đây",
+    "pinnedTools": "Đã ghim",
+    "pinTool": "Ghim công cụ",
+    "unpinTool": "Bỏ ghim",
+    "featuredTranslation": "Dịch thuật bằng AI",
+    "trustOpenSource": "Miễn phí & mã nguồn mở",
+    "trustLocalFirst": "Xử lý cục bộ trên trình duyệt",
+    "trustMultiEngine": "30+ mô hình AI",
+    "footerTagline": "Miễn phí & mã nguồn mở · Mọi xử lý diễn ra cục bộ trên trình duyệt",
+    "commandPaletteHint": "↑↓ Chọn · Enter Mở · Esc Đóng",
+    "progressProbing": "Đang kiểm tra kết nối…",
+    "progressRateLimited": "Đạt giới hạn tốc độ, đang tạm dừng…",
+    "resumeTranslation": "Tiếp tục dịch",
+    "retranslate": "Dịch lại",
+    "batchFilesExported": "Đã xuất {count} tệp"
   },
   "TextSplitter": {
     "resultTooLarge": "Kết quả quá lớn (>500), đã ẩn xem trước để đảm bảo hiệu năng",
     "showAnyway": "Vẫn hiển thị",
     "processTextError": "Lỗi khi xử lý văn bản: {error}",
     "zipExported": "Đã xuất ZIP: {count} → {fileName}",
-    "zipExportFailed": "Xuất ZIP thất bại: {error}",
-    "clientDescription": "Bốn cách chia: theo dấu phân tách, theo số ký tự, câu tiếng Trung và câu tiếng Anh. Sao chép hoặc xuất văn bản gộp, hoặc mỗi đoạn một tệp (hơn {zipThreshold} đoạn tự đóng gói ZIP). Với tệp không phải UTF-8, hãy tải tệp lên trực tiếp — mã hóa được nhận diện tự động.",
+    "clientDescription": "Chia văn bản dài theo dấu phân cách, số ký tự, đoạn tiếng Trung hoặc câu tiếng Anh. Xuất chung một tệp hoặc xuất riêng từng đoạn.",
     "noExportableText": "Không phát hiện nội dung có thể xuất, kiểm tra đầu vào",
     "splitCharacterCount": "Ký tự mỗi đoạn",
     "exportFileName": "Tên tệp xuất",
@@ -238,16 +275,22 @@
     "mergeText": "Nối tất cả các đoạn bằng dấu phân tách gộp rồi xuất thành một tệp văn bản duy nhất",
     "exportMergedText": "Xuất văn bản gộp",
     "exportIndividualFiles": "Xuất từng đoạn thành tệp văn bản riêng; hơn {zipThreshold} đoạn sẽ tự động đóng gói ZIP",
-    "batchExport": "Xuất tệp từng đoạn"
+    "batchExport": "Xuất tệp từng đoạn",
+    "segmentLengthStats": "Ngắn nhất {min} · TB {avg} · Dài nhất {max} ký tự",
+    "copiedProgress": "Đã sao chép {copied} / {total}",
+    "viewGrid": "Lưới",
+    "viewList": "Danh sách",
+    "downloadSegment": "Tải xuống đoạn này",
+    "previewHiddenHint": "Đã ẩn xem trước kết quả — hãy dùng các nút phía trên để sao chép hoặc xuất"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Trình Dịch Phụ Đề",
-      "description": "Dịch hàng loạt SRT, ASS, SSA, VTT, SBV, LRC. 120+ ngôn ngữ."
+      "description": "Dịch hàng loạt SRT, ASS, SSA, VTT, SBV, LRC. 130+ ngôn ngữ."
     },
     "jsonTranslate": {
       "title": "Trình Dịch JSON i18n",
-      "description": "Dịch tệp ngôn ngữ i18n hàng loạt, với đối sánh JSONPath và ánh xạ khóa"
+      "description": "Dịch tệp ngôn ngữ i18n hàng loạt, với đối sánh JSONPath và ánh xạ trường"
     },
     "mdTranslator": {
       "title": "Trình Dịch Markdown",
@@ -264,20 +307,8 @@
           "a": "Chế độ Ký hiệu cắt tại các dấu bạn nhập, cứ mỗi N dấu cắt một lần: đặt 1 thì mỗi câu một đoạn, đặt 3 thì ba câu gộp thành một đoạn, tiện khi cần nén văn bản dài thành các khối đều nhau. Chế độ Độ dài cắt theo số ký tự; nếu có nhập dấu phân tách, điểm cắt sẽ lùi về dấu gần nhất để câu không bị đứt (chế độ này chuyển các dấu xuống dòng thành khoảng trắng trước). Chế độ Tiếng Trung và Tiếng Anh nhận diện ranh giới câu theo quy tắc ngôn ngữ, mỗi câu một dòng — hợp cho dịch từng câu hoặc soạn phụ đề."
         },
         {
-          "q": "Giới hạn ký tự của ChatGPT, Claude, Gemini và công cụ dịch là bao nhiêu?",
-          "a": "Giới hạn ngữ cảnh mô hình AI (token): 200K-1M. Tiếng Trung ~1-2 ký tự/token, tiếng Anh ~4 ký tự/token. Dịch: Google Translate và DeepL miễn phí đều 5000 ký tự/yêu cầu. Đặt 'Ký tự mỗi đoạn' với đệm dưới dung lượng AI mục tiêu."
-        },
-        {
-          "q": "Làm sao chia bài đăng dài cho Twitter, Threads, Facebook và LinkedIn?",
-          "a": "Giới hạn: Twitter 280, Threads 500, Zalo 1000, Facebook 63206, LinkedIn 3000, Mastodon 500. Dùng chế độ 'Đoạn tiếng Anh' cho tiếng Việt và Latin — giữ tính toàn vẹn câu. Dùng «Xuất tệp từng đoạn» để đăng tuần tự (1/N, 2/N); hơn 3 đoạn sẽ nhận về dạng ZIP."
-        },
-        {
           "q": "Sau khi chia có gộp lại thành một văn bản được không? Ba nút kết quả khác nhau thế nào?",
           "a": "Được. Ba nút chia theo trục hành động × hình thái: «Sao chép văn bản gộp» đưa toàn bộ các đoạn đã nối vào clipboard; «Xuất văn bản gộp» lưu chính văn bản đó thành một tệp .txt; «Xuất tệp từng đoạn» ghi mỗi đoạn một tệp và đóng gói ZIP khi vượt 3 đoạn. Thứ nối các đoạn là thiết lập «Dấu phân tách gộp» — mặc định hai dòng mới (một dòng trống), hỗ trợ \\n, \\t và \\s. Để trống sẽ quay về giá trị mặc định. Lưu ý chế độ Độ dài và các chế độ câu đổi dấu xuống dòng thành khoảng trắng và bỏ dòng trống, nên văn bản gộp không khớp với bố cục gốc."
-        },
-        {
-          "q": "Sau khi chia, công cụ nào kết hợp tốt để dịch hoặc làm sạch thêm các đoạn?",
-          "a": "Nếu các đoạn là mảnh JSON i18n (tệp ngôn ngữ chia theo khóa), dùng [Dịch JSON](../json-translate) để dịch hàng loạt và giữ nguyên khóa. Với văn bản Markdown dài (bài blog chia theo chương), dùng [Dịch Markdown](../md-translator) — giữ nguyên khối code và Front Matter. Để làm sạch nặng hơn (loại trùng, trích xuất regex, kéo URL) trước khi đưa vào AI, chạy các đoạn qua [Hộp Công Cụ Văn Bản](../text-toolbox) trước."
         },
         {
           "q": "Xử lý văn bản hỗn hợp hoặc tệp không phải UTF-8 (tiếng Pháp ISO-8859-1, tiếng Nhật Shift-JIS) thế nào?",
@@ -311,7 +342,7 @@
     },
     "dataBatch": {
       "title": "Xử lý dữ liệu hàng loạt",
-      "description": "Xử lý dữ liệu Excel hàng loạt — loại bỏ trùng, trích xuất cột, hợp nhất văn bản, quy tắc nối tiếp"
+      "description": "Dán dữ liệu bảng để loại bỏ mục trùng dựa trên hai cột đầu và trích xuất cột thứ ba. Nếu cột thứ hai có giá trị Approved, cột thứ ba cũng được dùng để xác định mục trùng."
     },
     "textJoiner": {
       "title": "Công Cụ Ghép Văn Bản",
@@ -330,7 +361,7 @@
       "description": "Ánh xạ và di chuyển giá trị với JSONPath"
     },
     "jsonValueSwapper": {
-      "title": "Trình hoán đổi Giá trị JSON",
+      "title": "Trình hoán đổi Giá trị Trường JSON",
       "description": "Hoán đổi giá trị hai trường bằng một cú nhấp chuột"
     },
     "jsonNodeInserter": {
@@ -359,7 +390,7 @@
     },
     "braceExpander": {
       "title": "Trình mở rộng dấu ngoặc nhọn",
-      "description": "Mở rộng một mẫu thành danh sách đầy đủ, cú pháp ngoặc của bash"
+      "description": "Mở rộng một mẫu thành danh sách đầy đủ, tương thích với khai triển ngoặc nhọn của Bash"
     }
   },
   "navigation": {
@@ -381,7 +412,7 @@
     "title": "ToolsByAI - Bộ Công Cụ Dịch Thuật & Dữ Liệu AI Online",
     "description": "ToolsByAI: 20 công cụ mã nguồn mở miễn phí cho dịch phụ đề, Markdown, JSON i18n và xử lý văn bản/JSON. 30+ engine AI.",
     "homeTitle": "Bộ ToolsByAI",
-    "homeDescription": "20 công cụ cho dịch, văn bản, JSON và chuyển đổi dữ liệu. Tăng cường hiệu quả cho nhà phát triển và người sáng tạo.",
+    "homeDescription": "Xử lý văn bản và tệp hàng loạt để tiết kiệm thời gian chỉnh từng dòng và sao chép, dán nhiều lần.",
     "ogTitle": "ToolsByAI - Bộ Công Cụ Dịch Thuật & Dữ Liệu AI Online",
     "ogDescription": "ToolsByAI: 20 công cụ mã nguồn mở miễn phí cho dịch phụ đề, Markdown, JSON i18n và xử lý văn bản/JSON. 30+ engine AI."
   },
@@ -410,7 +441,6 @@
   },
   "NotFound": {
     "title": "Không tìm thấy trang",
-    "description": "Trang bạn truy cập không tồn tại hoặc đã được di chuyển.",
-    "goHome": "Về trang chủ"
+    "description": "Trang bạn truy cập không tồn tại hoặc đã được di chuyển."
   }
 }

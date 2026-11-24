@@ -12,16 +12,30 @@
     "fileReadFailed": "读取文件失败",
     "unrecognizedLangCodes": "无法识别的语言代码：{codes}",
     "ignoredLangCodes": "已忽略无法识别的语言代码：{codes}",
+    "ignoredSourceLangCodes": "已忽略与源语言相同的目标语言代码：{codes}",
     "partialExportFailed": "部分语言导出失败：{items}",
     "userGuide": "使用说明",
-    "apiKeyPrivacy": "只保存在此浏览器，不会同步到服务器。",
-    "dragAndDropText": "点击或将文件拖拽至此上传",
+    "apiKeyPrivacy": "保存在此浏览器，随请求发送给所选服务。使用内置代理或自建中转时，中转方也会收到密钥和待翻译文本。",
+    "dragAndDropText": "点击选择或拖入文件",
+    "dropFilesHere": "将文件拖到此处",
+    "uploadFile": "上传文件",
     "supportedFormats": "支持的格式：",
+    "unsupportedFileFormat": "不支持的文件格式：{files}（支持的格式：{formats}）",
     "configuration": "配置选项",
     "operation": "操作",
     "optional": "可选",
     "pleaseWait": "请稍等…",
-    "pasteUploadContent": "或在此输入、粘贴文本",
+    "batchProcessing": "正在处理第 {current}/{total} 个：{fileName}",
+    "batchResult": "批量处理完成，已输出 {exported}/{total} 个文件。",
+    "browserDownloadRequested": "已交由浏览器下载：{fileName}",
+    "emptyResult": "处理完成，结果为空。",
+    "loadExample": "填入示例",
+    "fileEncoding": "文件编码",
+    "resetDefaults": "恢复默认",
+    "selectPreset": "选择预设",
+    "lineCount": "{count} 行",
+    "apiKey": "API 密钥",
+    "pasteUploadContent": "输入或粘贴文本，也可拖入文件",
     "example": "示例",
     "sourceLanguage": "源语言",
     "targetLanguage": "目标语言",
@@ -37,7 +51,7 @@
     "dismiss": "关闭",
     "translationAPI": "翻译 API",
     "enter": "请输入",
-    "getApiKey": "获取 API Key",
+    "getApiKey": "获取 API 密钥",
     "charLabel": "字符",
     "lineLabel": "行",
     "advancedSettings": "高级设置",
@@ -83,7 +97,7 @@
     "sameLanguageTarget": "源语言与目标语言相同，已自动调整目标语言为",
     "sameLanguageSource": "源语言与目标语言相同，已自动调整源语言为",
     "enterApiKey": "请输入 API 密钥或切换至免费 API。",
-    "enterApiUrl": "请在「更多 Provider 设置」中配置接口地址。",
+    "enterApiUrl": "请在「翻译服务设置」中配置接口地址。",
     "serviceUnavailable": "{service} 暂时连不上：请检查网络与服务地址是否可用，稍后再试，或换一个翻译服务。",
     "serviceUnavailableSwitched": "{service} 暂时连不上，已自动切换到 {fallback}。如需继续使用原服务，请检查后在设置中切回。",
     "noFileUploaded": "请先上传需要处理的文件。",
@@ -91,13 +105,15 @@
     "noSourceText": "请输入或粘贴文本内容。",
     "textExtracted": "已提取文本，",
     "sourceArea": "输入区",
-    "resultArea": "结果区",
     "translationMode": "翻译模式",
     "textProcessed": "处理完成",
     "updateCount": "已更新条目数",
     "startProcess": "开始处理",
-    "result": "处理结果",
+    "result": "结果",
     "exportSettingTooltip": "导出配置到文件",
+    "exportSettingsShare": "导出可分享的配置",
+    "exportSettingsBackup": "备份配置（含凭据）",
+    "exportSettingsBackupWarning": "此文件以明文包含 API 密钥和连接设置。请保存到私密位置。",
     "importSettingTooltip": "从文件导入配置",
     "exportSettingSuccess": "设置已导出",
     "exportSettingError": "导出失败，请重试",
@@ -108,6 +124,13 @@
     "removeCharsAfterTranslationTooltip": "翻译完成后自动移除指定字符（多个用空格分隔）",
     "search": "搜索",
     "noMatches": "没有匹配的工具",
+    "selectAllSupported": "全选可用（{count}）",
+    "zipMultiLanguage": "打包为 ZIP 下载",
+    "zipMultiLanguageTooltip": "多语言模式下把本文件的全部译文打成一个 zip，避免浏览器拦截连续多个下载；每个源文件一个 zip。",
+    "zipExported": "已导出 ZIP：{fileName}（{count} 个文件）",
+    "zipExportedToFolder": "已保存到 {dir}：{fileName}（ZIP，{count} 个文件）",
+    "zipTooLarge": "预计产物约 {size} MB，超过 {limit} MB 的打包上限，已改为逐文件下载。浏览器可能拦截连续下载，请允许本页下载多个文件，或设置导出目录。",
+    "zipExportFailed": "ZIP 导出失败：{error}",
     "clearAll": "清空",
     "cancel": "取消",
     "apply": "应用",
@@ -121,7 +144,7 @@
     "requestTimeoutSec": "超时时间",
     "requestTimeoutSecTooltip": "单次请求的最大等待时间（秒）。LLM 思考耗时较长，建议 180 秒以上",
     "customExportFilename": "导出文件名格式",
-    "customExportFilenameTooltip": "'{'name'}' = 原始文件名, '{'lang'}' = 语言, '{'ext'}' = 扩展名, '{'date'}' = 日期, '{'time'}' = 时间；多语言模式会自动加 '{'lang'}' 防止文件名冲突",
+    "customExportFilenameTooltip": "'{'name'}' = 原始文件名, '{'lang'}' = 语言代码, '{'langName'}' = 语言名称 (空格和括号会变成下划线), '{'ext'}' = 扩展名, '{'date'}' = 日期, '{'time'}' = 时间；多语言模式会自动加 '{'lang'}' 防止文件名冲突。语言名称不是标准语言码，媒体服务器可能无法自动识别；需要识别时请用 '{'lang'}'。",
     "partialFailureTitle": "翻译失败 {count} 行",
     "partialFailureDesc": "这些行保留了原文，文件结构完整。重试只重发它们，其余走缓存。",
     "partialFailureWhy": "免费与自建服务尤其容易碰到，通常不是你的设置问题。",
@@ -141,7 +164,7 @@
     "apiStatusFailed": "连接失败",
     "apiStatusTimeout": "连接超时",
     "testConnection": "测试连接",
-    "moreProviderSettings": "更多 Provider 设置",
+    "translationServiceSettings": "翻译服务设置",
     "fileExported": "已导出文件：{fileName}",
     "exportFailed": "导出文件失败：{fileName}",
     "exportedToFolder": "已保存到 {dir}：{fileName}",
@@ -178,14 +201,12 @@
     "errorHint429": "请求过于频繁，请稍后重试",
     "errorHint456": "本期翻译配额已用尽",
     "errorHint5xx": "服务器错误，请稍后重试",
-    "errorHintRelay": "网络错误（可能是 CORS 限制），请在「更多 Provider 设置」中开启「中转 API」",
-    "errorHintRelay403": "接口返回 403 禁止访问，请在「更多 Provider 设置」中开启「中转 API」",
+    "errorHintRelay": "网络错误（可能是 CORS 限制），请在「翻译服务设置」中开启「中转 API」",
+    "errorHintRelay403": "接口返回 403 禁止访问，请在「翻译服务设置」中开启「中转 API」",
     "errorHintCors": "无法连接到该地址：请检查地址是否正确，并确认服务已允许跨域（CORS）。自建网关与本地模型需要自行开启，或改用你自己的中转 API",
-    "errorHintGeminiKey": "无法连接 Gemini：请先检查网络（部分网络环境无法直连 Google 服务）。若网络正常，则可能是 Google 自 2026-06-19 起拒绝「无限制 API Key」——请在 AI Studio 重新生成密钥（默认已限制），或在 Google Cloud 控制台为旧密钥添加 Gemini API 限制",
+    "errorHintGeminiKey": "无法连接 Gemini：请先检查网络（部分网络环境无法直连 Google 服务）。若网络正常，则可能是 Google 自 2026-06-19 起拒绝「无限制 API 密钥」——请在 AI Studio 重新生成密钥（默认已限制），或在 Google Cloud 控制台为旧密钥添加 Gemini API 限制",
     "rateLimitCooldown": "请求过于频繁，已自动暂停片刻后重试",
     "faqHeading": "常见问题",
-    "homeIndexEyebrow": "工具索引",
-    "homeCategoryEyebrow": "{n} 个分类",
     "openNavigation": "打开导航",
     "goHome": "返回首页",
     "primaryNav": "主导航",
@@ -197,15 +218,31 @@
     "selectLanguage": "选择语言",
     "noMatchFound": "无匹配结果",
     "backToTop": "回到顶部",
-    "exportOptions": "导出选项"
+    "exportOptions": "导出选项",
+    "searchToolsPlaceholder": "搜索工具或格式（如 SRT、Markdown、JSON）…",
+    "quickJump": "快速跳转",
+    "recentTools": "最近使用",
+    "pinnedTools": "已收藏",
+    "pinTool": "收藏工具",
+    "unpinTool": "取消收藏",
+    "featuredTranslation": "AI 翻译",
+    "trustOpenSource": "免费开源",
+    "trustLocalFirst": "纯本地处理",
+    "trustMultiEngine": "30+ AI 引擎",
+    "footerTagline": "免费开源 · 数据处理在本地浏览器完成",
+    "commandPaletteHint": "↑↓ 选择 · Enter 打开 · Esc 关闭",
+    "progressProbing": "连接检测中…",
+    "progressRateLimited": "限流冷却中…",
+    "resumeTranslation": "继续翻译",
+    "retranslate": "重新翻译",
+    "batchFilesExported": "已导出 {count} 个文件"
   },
   "TextSplitter": {
     "resultTooLarge": "结果过多（>500），已隐藏预览以保证性能",
     "showAnyway": "仍要显示",
     "processTextError": "处理文本时出错：{error}",
     "zipExported": "已导出 ZIP：{count} → {fileName}",
-    "zipExportFailed": "ZIP 导出失败：{error}",
-    "clientDescription": "四种拆分方式：按分隔符、按字符数、中文分段、英文分段。结果可复制或导出为合并文本，也可每段导出为独立文件（超过 {zipThreshold} 段自动打包 ZIP）。非 UTF-8 编码文件（如部分法语、日语文本）请直接上传，系统会自动识别编码避免乱码。",
+    "clientDescription": "支持按分隔符、字符数、中文段落或英文句子拆分长文本，可合并导出或逐段导出。",
     "noExportableText": "未检测到可导出内容，请检查输入",
     "splitCharacterCount": "分割字符数",
     "exportFileName": "导出文件名",
@@ -238,16 +275,22 @@
     "mergeText": "把所有分段用合并分隔符连接成一份全文，导出为单个文本文件",
     "exportMergedText": "导出合并文本",
     "exportIndividualFiles": "每段导出为独立文本文件，超过 {zipThreshold} 段自动打包为 ZIP",
-    "batchExport": "导出分段文件"
+    "batchExport": "导出分段文件",
+    "segmentLengthStats": "最短 {min} · 平均 {avg} · 最长 {max} 字",
+    "copiedProgress": "已复制 {copied} / {total}",
+    "viewGrid": "网格",
+    "viewList": "列表",
+    "downloadSegment": "下载此段",
+    "previewHiddenHint": "结果预览已隐藏，可直接使用上方按钮复制或导出"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "字幕翻译器",
-      "description": "批量翻译 SRT、ASS、SSA、VTT、SBV、LRC 字幕，支持 120+ 语言"
+      "description": "批量翻译 SRT、ASS、SSA、VTT、SBV、LRC 字幕，支持 130+ 语言"
     },
     "jsonTranslate": {
       "title": "JSON 多语言翻译",
-      "description": "批量翻译 i18n 语言包，支持 JSONPath 匹配和键名映射"
+      "description": "批量翻译 i18n 语言包，支持 JSONPath 匹配和字段映射"
     },
     "mdTranslator": {
       "title": "Markdown 翻译",
@@ -264,20 +307,8 @@
           "a": "「符号」按你填的分隔符切分，每累计 N 个分隔符切一刀：「每段分隔符数」填 1 就是一句一段，填 3 就是三句合成一段，适合把长文压成固定粒度的块。「长度」按字符数切块，若同时填了分隔符，切点会自动回退到最近的分隔符，避免句子被拦腰截断（该模式会先把换行统一成空格）。「中文」「英文」按语言规则识别句子边界，一句一行，适合逐句翻译或整理字幕稿。"
         },
         {
-          "q": "ChatGPT、Claude、Gemini 等 AI 模型和翻译工具的字符限制是多少？",
-          "a": "AI 模型上下文限制（以 token 为单位）：200K-1M。中文约 1-2 字/token（Claude 更宽松），英文约 4 字符/token。翻译工具限制：Google Translate 和 DeepL 免费版均为 5000 字符/次。设置「分割字符数」按目标 AI 或 API 的容量上限留出缓冲。"
-        },
-        {
-          "q": "Twitter、微博、小红书等社交平台的长文怎么一键分段发布？",
-          "a": "各平台限制：Twitter 280 字、Threads 500 字、微博 140 字（中文 1 字算 1 字）、小红书正文 1000 字、豆瓣广播 140 字、LinkedIn 3000 字。中文用「中文分段」模式、英文用「英文分段」模式，保留句子完整。用「导出分段文件」按序号 1/N、2/N 依次发布，超过 3 段自动打包 ZIP。"
-        },
-        {
           "q": "拆分后还能合并回一整份文本吗？三个结果按钮有什么区别？",
           "a": "可以。结果区三个按钮按「动作 × 形态」区分：「复制合并文本」把所有分段接成一份全文复制到剪贴板；「导出合并文本」把同一份全文存成单个 .txt；「导出分段文件」每段一个文件，超过 3 段自动打包 ZIP。连接各段的符号在配置区的「合并分隔符」里改，默认两个换行符（空行），支持 \\n、\\t、\\s 等转义；留空即回落到默认的两个换行符。注意「长度」和中英文分段模式会先把换行压成空格、丢弃空行，合并结果是重新拼接的文本，不等于原始排版。"
-        },
-        {
-          "q": "分割后想直接翻译这些文本块，有什么搭配工具推荐？",
-          "a": "分割后的文本块若是 i18n JSON 格式（如按 key 切分的语言包片段），用 [JSON 翻译](../json-translate) 可批量翻译并保留键名结构；若是 Markdown 文档（如博客长文按章节拆分），用 [Markdown 翻译](../md-translator) 能保留代码块和 Front Matter。需要更复杂的清洗（去重、正则提取、URL 抽取）再投喂给 AI，可先用 [文本处理神器](../text-toolbox) 预处理。"
         },
         {
           "q": "中英混排、法语/日语等非 UTF-8 编码的长文本怎么处理？",
@@ -315,7 +346,7 @@
     },
     "dataBatch": {
       "title": "数据批处理",
-      "description": "Excel 表格批量去重、列提取、文本合并，多规则按序执行"
+      "description": "粘贴表格数据，按前两列去重并提取第三列。第二列为 Approved 时，第三列也参与去重。"
     },
     "textJoiner": {
       "title": "文本拼接",
@@ -334,7 +365,7 @@
       "description": "字段值映射和迁移，支持 JSONPath 定位"
     },
     "jsonValueSwapper": {
-      "title": "JSON 键值互换",
+      "title": "JSON 字段值互换",
       "description": "一键交换两个字段的值"
     },
     "jsonNodeInserter": {
@@ -355,11 +386,11 @@
     },
     "dataParserImgPrompt": {
       "title": "IMGPrompt 数据生成",
-      "description": "批量生成 IMGPrompt JSON 数据"
+      "description": "批量生成与预览 IMGPrompt JSON 词库"
     },
     "braceExpander": {
       "title": "格式批量生成",
-      "description": "一行模板批量展开成完整清单，语法照抄 bash 花括号展开"
+      "description": "一行模板批量展开成完整清单，语法兼容 Bash 花括号展开"
     }
   },
   "navigation": {
@@ -381,7 +412,7 @@
     "title": "ToolsByAI | 免费开源的 AI 翻译与数据处理工具集",
     "description": "ToolsByAI 集合 20 款免费工具：字幕、Markdown、JSON i18n 翻译，文本/JSON 批处理。30+ AI 引擎，全前端处理。",
     "homeTitle": "ToolsByAI 工具集",
-    "homeDescription": "20 款实用工具，涵盖多语言翻译、文本处理、JSON 编辑和数据转换，助力开发者和创作者提升效率。",
+    "homeDescription": "批量处理文本和文件，省下逐行修改、反复复制粘贴的时间。",
     "ogTitle": "ToolsByAI | 免费开源的 AI 翻译与数据处理工具集",
     "ogDescription": "ToolsByAI 集合 20 款免费工具：字幕、Markdown、JSON i18n 翻译，文本/JSON 批处理。30+ AI 引擎，全前端处理。"
   },
@@ -410,7 +441,6 @@
   },
   "NotFound": {
     "title": "页面未找到",
-    "description": "你访问的页面不存在或已移动。",
-    "goHome": "返回首页"
+    "description": "你访问的页面不存在或已移动。"
   }
 }

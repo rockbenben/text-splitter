@@ -12,16 +12,30 @@
     "fileReadFailed": "Failed to read the file",
     "unrecognizedLangCodes": "Unrecognized language codes: {codes}",
     "ignoredLangCodes": "Ignored unrecognized language codes: {codes}",
+    "ignoredSourceLangCodes": "Ignored target language codes identical to the source language: {codes}",
     "partialExportFailed": "Failed to export some languages: {items}",
     "userGuide": "User guide",
-    "apiKeyPrivacy": "Saved in this browser only — never synced to a server.",
+    "apiKeyPrivacy": "Saved in this browser and sent with requests to the selected service. If a built-in proxy or custom relay is used, it also receives the key and text.",
     "dragAndDropText": "Click or drag file here to upload",
+    "dropFilesHere": "Drop files here",
+    "uploadFile": "Upload",
     "supportedFormats": "Supported formats:",
+    "unsupportedFileFormat": "Unsupported file format: {files} (supported: {formats})",
     "configuration": "Configuration",
     "operation": "Operation",
     "optional": "Optional",
     "pleaseWait": "Please wait...",
-    "pasteUploadContent": "Or type/paste text here",
+    "batchProcessing": "Processing {current}/{total}: {fileName}",
+    "batchResult": "Batch complete. {exported} of {total} files output.",
+    "browserDownloadRequested": "Sent to the browser for download: {fileName}",
+    "emptyResult": "Processing complete. The result is empty.",
+    "loadExample": "Load example",
+    "fileEncoding": "File encoding",
+    "resetDefaults": "Reset defaults",
+    "selectPreset": "Select preset",
+    "lineCount": "{count} lines",
+    "apiKey": "API Key",
+    "pasteUploadContent": "Type or paste text, or drag and drop files here",
     "example": "Example",
     "sourceLanguage": "Source language",
     "targetLanguage": "Target language",
@@ -81,7 +95,7 @@
     "sameLanguageTarget": "Source and target languages are the same; automatically adjusted the target to",
     "sameLanguageSource": "Source and target languages are the same; automatically adjusted the source to",
     "enterApiKey": "Enter API key or switch to Free API.",
-    "enterApiUrl": "Please configure the API URL in 'More provider settings'.",
+    "enterApiUrl": "Please configure the API URL in 'Translation service settings'.",
     "serviceUnavailable": "{service} is temporarily unreachable — check your network and the service address, try again later, or switch to a different translation service.",
     "serviceUnavailableSwitched": "{service} is temporarily unreachable — switched automatically to {fallback}. Check it and switch back in settings if you want to keep using it.",
     "noFileUploaded": "Please upload a file to process first.",
@@ -89,7 +103,6 @@
     "noSourceText": "Please enter or paste text content.",
     "textExtracted": "Text extracted, ",
     "sourceArea": "Input area",
-    "resultArea": "Result area",
     "translationMode": "Translation mode",
     "textProcessed": "Processing complete",
     "updateCount": "Updated entries",
@@ -105,6 +118,9 @@
     "replaceText": "Replace text",
     "generateJson": "Generate JSON",
     "exportSettingTooltip": "Export configuration to file",
+    "exportSettingsShare": "Export shareable settings",
+    "exportSettingsBackup": "Back up with credentials",
+    "exportSettingsBackupWarning": "This file contains API keys and connection settings in plain text. Keep it private.",
     "importSettingTooltip": "Import configuration from file",
     "exportSettingSuccess": "Settings exported",
     "exportSettingError": "Export failed, please retry",
@@ -115,6 +131,13 @@
     "removeCharsAfterTranslationTooltip": "Automatically remove specified characters after translation (separate multiple with spaces)",
     "search": "Search",
     "noMatches": "No matching tools",
+    "selectAllSupported": "Select all supported ({count})",
+    "zipMultiLanguage": "Download as one ZIP",
+    "zipMultiLanguageTooltip": "In multi-language mode, pack this file's translations into one ZIP. Avoids the browser blocking a run of separate downloads; one ZIP per source file.",
+    "zipExported": "ZIP exported: {fileName} ({count} files)",
+    "zipExportedToFolder": "Saved to {dir}: {fileName} (ZIP, {count} files)",
+    "zipTooLarge": "Estimated output is about {size} MB, above the {limit} MB packing limit — downloading files individually instead. Your browser may block multiple downloads; allow multiple downloads for this page, or set an export folder.",
+    "zipExportFailed": "ZIP export failed: {error}",
     "clearAll": "Clear all",
     "cancel": "Cancel",
     "apply": "Apply",
@@ -128,7 +151,7 @@
     "requestTimeoutSec": "Timeout",
     "requestTimeoutSecTooltip": "Maximum wait per request (seconds). LLM thinking takes longer; 180s or more recommended.",
     "customExportFilename": "Export filename pattern",
-    "customExportFilenameTooltip": "'{'name'}' = original filename, '{'lang'}' = language, '{'ext'}' = extension, '{'date'}' = date, '{'time'}' = time; in multi-language mode '{'lang'}' is added automatically to avoid name clashes",
+    "customExportFilenameTooltip": "'{'name'}' = original filename, '{'lang'}' = language code, '{'langName'}' = language name (spaces and parentheses become underscores), '{'ext'}' = extension, '{'date'}' = date, '{'time'}' = time; in multi-language mode '{'lang'}' is added automatically to avoid name clashes. Language names are not ISO codes, so media servers may not detect the language — use '{'lang'}' when that matters.",
     "partialFailureTitle": "{count} line(s) failed",
     "partialFailureDesc": "Those lines kept their original text, so the file structure is intact. Retry re-sends only them; the rest come from cache.",
     "partialFailureWhy": "Common with free and self-hosted endpoints — usually not a problem with your setup.",
@@ -148,7 +171,7 @@
     "apiStatusFailed": "Connection failed",
     "apiStatusTimeout": "Connection timed out",
     "testConnection": "Test connection",
-    "moreProviderSettings": "More provider settings",
+    "translationServiceSettings": "Translation service settings",
     "networkUnavailable": "Translation service is temporarily unreachable — could be a network issue or the service is having a hiccup. Please try again later, or switch to a different translation service.",
     "translationTimeout": "Translation request timed out — could be a slow network or the service is taking too long to respond. Please try again later, or switch to a different translation service.",
     "translationTimeoutLocal": "Local model translation timed out. Common causes: concurrency higher than your local server's parallel slots, so requests queue there until they time out; or the model stuck in a repeat loop (usually a wrong source language). Lower this service's \"Call parameters → Concurrent lines\", or raise \"Advanced settings → Timeout\", and make sure the selected source language matches the actual text.",
@@ -178,14 +201,12 @@
     "errorHint429": "Rate limit exceeded, please retry later",
     "errorHint456": "Translation quota exhausted for this billing period",
     "errorHint5xx": "Server error, please retry later",
-    "errorHintRelay": "Network error (possibly CORS) — enable \"API relay\" under \"More provider settings\"",
-    "errorHintRelay403": "The API returned 403 Forbidden — enable \"API relay\" under \"More provider settings\"",
+    "errorHintRelay": "Network error (possibly CORS) — enable \"API relay\" under \"Translation service settings\"",
+    "errorHintRelay403": "The API returned 403 Forbidden — enable \"API relay\" under \"Translation service settings\"",
     "errorHintCors": "Can't reach this endpoint — check the address, and make sure the service allows cross-origin requests (CORS). Self-hosted gateways and local models have to enable it themselves, or use your own API relay",
     "errorHintGeminiKey": "Cannot reach Gemini: check your network first (some networks cannot reach Google services directly). If the network is fine, Google has been rejecting unrestricted API keys since June 19, 2026 — regenerate your key in AI Studio (restricted by default) or add a Gemini API restriction to the old key in Google Cloud Console",
     "rateLimitCooldown": "Rate limited — pausing briefly, will retry automatically",
     "faqHeading": "FAQ",
-    "homeIndexEyebrow": "Index",
-    "homeCategoryEyebrow": "{n} categories",
     "openNavigation": "Open navigation",
     "goHome": "Go to homepage",
     "primaryNav": "Primary navigation",
@@ -197,15 +218,31 @@
     "selectLanguage": "Select language",
     "noMatchFound": "No match",
     "backToTop": "Back to top",
-    "exportOptions": "Export options"
+    "exportOptions": "Export options",
+    "searchToolsPlaceholder": "Search tools or formats (SRT, Markdown, JSON)...",
+    "quickJump": "Quick jump",
+    "recentTools": "Recently used",
+    "pinnedTools": "Pinned",
+    "pinTool": "Pin tool",
+    "unpinTool": "Unpin tool",
+    "featuredTranslation": "AI Translation",
+    "trustOpenSource": "Free & open source",
+    "trustLocalFirst": "Local browser processing",
+    "trustMultiEngine": "30+ AI engines",
+    "footerTagline": "Free & open source · Processing runs locally in your browser",
+    "commandPaletteHint": "↑↓ Navigate · Enter Open · Esc Close",
+    "progressProbing": "Checking connection…",
+    "progressRateLimited": "Rate limited, pausing…",
+    "resumeTranslation": "Resume translation",
+    "retranslate": "Translate again",
+    "batchFilesExported": "{count} files exported"
   },
   "TextSplitter": {
     "resultTooLarge": "Result too large (>500), preview hidden for performance",
     "showAnyway": "Show anyway",
     "processTextError": "Error processing text: {error}",
     "zipExported": "Exported as ZIP: {count} → {fileName}",
-    "zipExportFailed": "ZIP export failed: {error}",
-    "clientDescription": "Four ways to split: by delimiter, by character count, Chinese sentences, and English sentences. Copy or export the merged text, or export one file per segment (over {zipThreshold} segments are packed into a ZIP). For non-UTF-8 files, upload the file directly — the encoding is detected automatically.",
+    "clientDescription": "Split long text by delimiter, character count, Chinese paragraph, or English sentence. Export as one file or one file per segment.",
     "noExportableText": "No exportable content detected, please check input",
     "splitCharacterCount": "Split char count",
     "exportFileName": "Export filename",
@@ -238,12 +275,18 @@
     "mergeText": "Join all segments with the merge separator and export them as a single text file",
     "exportMergedText": "Export merged text",
     "exportIndividualFiles": "Export each segment as its own text file; more than {zipThreshold} segments are packed into a ZIP",
-    "batchExport": "Export segment files"
+    "batchExport": "Export segment files",
+    "segmentLengthStats": "Min {min} · Avg {avg} · Max {max} chars",
+    "copiedProgress": "Copied {copied} / {total}",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "downloadSegment": "Download segment",
+    "previewHiddenHint": "Result preview is hidden — use the actions above to copy or export"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Subtitle Translator",
-      "description": "Batch translate SRT, ASS, SSA, VTT, SBV, LRC subtitles. 120+ languages"
+      "description": "Batch translate SRT, ASS, SSA, VTT, SBV, LRC subtitles. 130+ languages"
     },
     "jsonTranslate": {
       "title": "JSON Multi-Language Translator",
@@ -264,20 +307,8 @@
           "a": "Symbol mode cuts at the delimiters you type, every N of them: set 'separators per segment' to 1 for one sentence per segment, or 3 to merge three sentences — handy for fixed-size chunks. Length mode cuts by character count; add a delimiter and the cut backs up to the nearest one so sentences stay whole (newlines become spaces first). Chinese and English modes detect sentence boundaries by language rules, one sentence per line — ideal for sentence-by-sentence translation or subtitle drafts."
         },
         {
-          "q": "What are the character limits when splitting text for ChatGPT, Claude, Gemini, and translation tools?",
-          "a": "AI model context limits (tokens): 200K-1M. Chinese is ~1-2 chars/token (Claude more generous), English ~4 chars/token. Translation limits: Google Translate and DeepL free both 5000 chars/request. Set 'Split char count' with buffer below the target AI's token capacity."
-        },
-        {
-          "q": "How do I split long posts for Twitter/X, Threads, Mastodon, or Bluesky?",
-          "a": "Platform limits: Twitter/X 280 chars, Threads 500, Mastodon 500, Bluesky 300, LinkedIn 3000, Tumblr 4096, Reddit posts 40000, Substack notes 500. Use 'English paragraph' mode for Latin scripts — preserves sentence integrity at word boundaries. Use Export Segment Files for sequential posting (1/N, 2/N); more than 3 segments arrive as a ZIP."
-        },
-        {
           "q": "Can I merge the segments back into one text? What is the difference between the three result buttons?",
           "a": "Yes. 'Copy Merged Text' joins every segment into one text on your clipboard; 'Export Merged Text' saves that same text as a single .txt; 'Export Segment Files' writes one file per segment, packing a ZIP beyond 3. The glue is the 'Merge Separator' setting — two newlines by default, with \\n, \\t and \\s escapes; leaving it empty falls back to that default. Note that Length and the sentence modes flatten newlines into spaces and drop blank lines, so the merged text is a fresh join, not the original layout."
-        },
-        {
-          "q": "Once the chunks are split, what tools pair well for translating or further cleaning them?",
-          "a": "If the chunks are i18n JSON fragments (a language file split by key), use [JSON Translator](../json-translate) to batch-translate while preserving keys. For Markdown long-form (blog posts split by chapter), use [Markdown Translator](../md-translator) — it preserves code blocks and Front Matter. For heavier cleanup (dedup, regex extraction, URL pulling) before feeding chunks to AI, run them through the [Text Toolbox](../text-toolbox) first."
         },
         {
           "q": "How do I handle mixed Chinese/English text or non-UTF-8 files (French ISO-8859-1, Japanese Shift-JIS)?",
@@ -311,7 +342,7 @@
     },
     "dataBatch": {
       "title": "Batch Data Processor",
-      "description": "Excel batch data processing — dedup, column extraction, text merge, custom rules chained in sequence"
+      "description": "Paste table data to deduplicate by the first two columns and extract the third. When the second column is Approved, the third column is also used to identify duplicates."
     },
     "textJoiner": {
       "title": "Text Joiner",
@@ -351,7 +382,7 @@
     },
     "dataParserImgPrompt": {
       "title": "IMGPrompt Data Gen",
-      "description": "Batch generate IMGPrompt JSON data"
+      "description": "Batch generate and preview IMGPrompt JSON tag libraries"
     },
     "textDiff": {
       "title": "Text Diff",
@@ -381,7 +412,7 @@
     "title": "ToolsByAI | Free Open Source AI Translation & Data Tools",
     "description": "ToolsByAI: 20 free open-source tools for subtitle, Markdown, JSON i18n translation and text/JSON batch processing. 30+ AI engines.",
     "homeTitle": "ToolsByAI Toolset",
-    "homeDescription": "20 tools for translation, text, JSON, and data conversion. Boost efficiency for developers and creators.",
+    "homeDescription": "Work through text and files in batches, saving time on line-by-line edits and repeated copying and pasting.",
     "ogTitle": "ToolsByAI | Free Open Source AI Translation & Data Tools",
     "ogDescription": "ToolsByAI: 20 free open-source tools for subtitle, Markdown, JSON i18n translation and text/JSON batch processing. 30+ AI engines."
   },
@@ -410,7 +441,6 @@
   },
   "NotFound": {
     "title": "Page not found",
-    "description": "The page you visited doesn't exist or has been moved.",
-    "goHome": "Back to home"
+    "description": "The page you visited doesn't exist or has been moved."
   }
 }

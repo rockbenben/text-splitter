@@ -12,16 +12,30 @@
     "fileReadFailed": "A fájl olvasása sikertelen",
     "unrecognizedLangCodes": "Ismeretlen nyelvi kódok: {codes}",
     "ignoredLangCodes": "Mellőzött ismeretlen nyelvi kódok: {codes}",
+    "ignoredSourceLangCodes": "A forrásnyelvénnyel azonos célnyelvi kódok mellőzve: {codes}",
     "partialExportFailed": "Nem sikerült exportálni néhány nyelvet: {items}",
     "userGuide": "Felhasználói útmutató",
-    "apiKeyPrivacy": "Csak ebben a böngészőben tárolódik — soha nem szinkronizálódik szerverre.",
+    "apiKeyPrivacy": "A kulcs ebben a böngészőben tárolódik, és a kiválasztott szolgáltatáshoz kerül. Proxy használatakor a kulcs és a szöveg a proxyhoz is eljut.",
     "dragAndDropText": "Kattints vagy húzd ide a fájlt a feltöltéshez",
+    "dropFilesHere": "Húzd ide a fájlokat",
+    "uploadFile": "Feltöltés",
     "supportedFormats": "Támogatott formátumok:",
+    "unsupportedFileFormat": "Nem támogatott fájlformátum: {files} (támogatott: {formats})",
     "configuration": "Konfiguráció",
     "operation": "Művelet",
     "optional": "Opcionális",
     "pleaseWait": "Kérjük, várj...",
-    "pasteUploadContent": "Vagy írd/illaszd be a szöveget ide",
+    "batchProcessing": "Feldolgozás {current}/{total}: {fileName}",
+    "batchResult": "A kötegelt feldolgozás befejeződött. {exported}/{total} fájl készült el.",
+    "browserDownloadRequested": "Letöltésre átadva a böngészőnek: {fileName}",
+    "emptyResult": "A feldolgozás befejeződött. Az eredmény üres.",
+    "loadExample": "Példa betöltése",
+    "fileEncoding": "Fájlkódolás",
+    "resetDefaults": "Alapértelmezések visszaállítása",
+    "selectPreset": "Előbeállítás kiválasztása",
+    "lineCount": "{count} sor",
+    "apiKey": "API-kulcs",
+    "pasteUploadContent": "Írj vagy illessz be szöveget, vagy húzz ide fájlokat",
     "example": "Példa",
     "sourceLanguage": "Forrásnyelv",
     "targetLanguage": "Célnyelv",
@@ -81,7 +95,7 @@
     "sameLanguageTarget": "A forrás- és célnyelv megegyezik; a célnyelv automatikusan módosítva erre:",
     "sameLanguageSource": "A forrás- és célnyelv megegyezik; a forrásnyelv automatikusan módosítva erre:",
     "enterApiKey": "Add meg az API-kulcsot, vagy válts ingyenes API-ra.",
-    "enterApiUrl": "Kérjük, add meg az API URL-t a 'További szolgáltatói beállítások' menüpontban.",
+    "enterApiUrl": "Kérjük, add meg az API URL-t a 'Fordítási szolgáltatás beállításai' menüpontban.",
     "serviceUnavailable": "A(z) {service} átmenetileg nem érhető el — ellenőrizd a hálózatot és a szolgáltatás címét, próbáld meg később, vagy válts másik fordítási szolgáltatásra.",
     "serviceUnavailableSwitched": "A(z) {service} átmenetileg nem érhető el — automatikusan átváltva erre: {fallback}. Ellenőrizd, és szükség esetén válts vissza a beállításokban.",
     "noFileUploaded": "Kérjük, először tölts fel egy feldolgozandó fájlt.",
@@ -89,7 +103,6 @@
     "noSourceText": "Kérjük, írd be vagy illaszd be a szöveget.",
     "textExtracted": "Szöveg kinyerve, ",
     "sourceArea": "Bemeneti terület",
-    "resultArea": "Eredmény területe",
     "translationMode": "Fordítási mód",
     "textProcessed": "A feldolgozás kész",
     "updateCount": "Frissített bejegyzések",
@@ -105,6 +118,9 @@
     "replaceText": "Szöveg cseréje",
     "generateJson": "JSON generálása",
     "exportSettingTooltip": "Konfiguráció exportálása fájlba",
+    "exportSettingsShare": "Megosztható beállítások exportálása",
+    "exportSettingsBackup": "Mentés a hozzáférési adatokkal",
+    "exportSettingsBackupWarning": "Ez a fájl egyszerű szövegként tartalmazza az API-kulcsokat és a kapcsolati beállításokat. Tárolja bizalmasan.",
     "importSettingTooltip": "Konfiguráció importálása fájlba",
     "exportSettingSuccess": "Beállítások exportálva",
     "exportSettingError": "Az exportálás sikertelen, kérjük próbáld újra",
@@ -115,6 +131,13 @@
     "removeCharsAfterTranslationTooltip": "A megadott karakterek automatikus eltávolítása fordítás után (többet szóközzel válassz el)",
     "search": "Keresés",
     "noMatches": "Nincs egyező eszköz",
+    "selectAllSupported": "Minden támogatott nyelv kiválasztása ({count})",
+    "zipMultiLanguage": "Letöltés egy ZIP-ben",
+    "zipMultiLanguageTooltip": "Többnyelvű módban a fájl összes fordítása egy ZIP-be kerül. Így a böngésző nem blokkolja a sok külön letöltést; forrásfájlonként egy ZIP.",
+    "zipExported": "ZIP exportálva: {fileName} ({count} fájl)",
+    "zipExportedToFolder": "Mentve ide: {dir}: {fileName} (ZIP, {count} fájl)",
+    "zipTooLarge": "A becsült méret körülbelül {size} MB, ami meghaladja a(z) {limit} MB-os csomagolási korlátot — a fájlok külön töltődnek le. A böngésződ letilthatja a többes letöltéseket; engedélyezd a többes letöltést ezen az oldalon, vagy állíts be egy exportmappát.",
+    "zipExportFailed": "A ZIP exportálás nem sikerült, és az egyenkénti mentés sem sikerült: {error}",
     "clearAll": "Összes törlése",
     "cancel": "Mégsem",
     "apply": "Alkalmaz",
@@ -128,7 +151,7 @@
     "requestTimeoutSec": "Időtúllépés",
     "requestTimeoutSecTooltip": "Maximális várakozási idő kérésenként (másodperc). Az LLM gondolkodása több időt vesz igénybe; 180s vagy több ajánlott.",
     "customExportFilename": "Exportálandó fájlnév mintája",
-    "customExportFilenameTooltip": "'{'name'}' = eredeti fájlnév, '{'lang'}' = nyelv, '{'ext'}' = kiterjesztés, '{'date'}' = dátum, '{'time'}' = idő; többnyelvű módban a '{'lang'}' automatikusan hozzáadódik a névütközések elkerülése érdekében",
+    "customExportFilenameTooltip": "'{'name'}' = eredeti fájlnév, '{'lang'}' = nyelvkód, '{'langName'}' = nyelv neve (a szóközök és zárójelek aláhúzásjelekké válnak), '{'ext'}' = kiterjesztés, '{'date'}' = dátum, '{'time'}' = idő; többnyelvű módban a '{'lang'}' automatikusan hozzáadódik a névütközések elkerülése érdekében. A nyelvnevek nem ISO-kódok, ezért a médiaszerverek nem biztos, hogy felismerik a nyelvet — ilyenkor használja a '{'lang'}' elemet.",
     "partialFailureTitle": "{count} sor sikertelen",
     "partialFailureDesc": "Ezek a sorok megtartották az eredeti szövegüket, így a fájl szerkezete sértetlen marad. Az újrapróbálkozás csak ezeket küldi újra; a többi a gyorsítótárból jön.",
     "partialFailureWhy": "Gyakori az ingyenes és saját üzemeltetésű végpontoknál — általában nem jelent problémát a beállításaidban.",
@@ -148,7 +171,7 @@
     "apiStatusFailed": "A csatlakozás sikertelen",
     "apiStatusTimeout": "A kapcsolat ideiglenesen túllépte az időkeretet",
     "testConnection": "Kapcsolat tesztelése",
-    "moreProviderSettings": "További szolgáltatói beállítások",
+    "translationServiceSettings": "Fordítási szolgáltatás beállításai",
     "networkUnavailable": "A fordítási szolgáltatás átmenetileg nem érhető el — hálózati hiba lehet, vagy a szolgáltatás akadozik. Próbáld meg később, vagy válts másik fordítási szolgáltatásra.",
     "translationTimeout": "A fordítási kérés túllépte az időkorlátot — lassú hálózat okozhatja, vagy a szolgáltatás túl sokáig válaszol. Próbáld meg később, vagy válts másik fordítási szolgáltatásra.",
     "translationTimeoutLocal": "A helyi modell fordítása ideiglenesen túllépte az időkorlátot. Gyakoribb okok: a párhuzamosság meghaladja a helyi szerver párhuzamos szálainak számát, így a kérések sorba állnak és időtúllépésbe ütköznek; vagy a modell ismétlődési hurokban ragadt (általában rossz forrásnyelv miatt). Csökkentsd ennek a szolgáltatásnak a \"Hívási paraméterek → Párhuzamos sorok\" értékét, vagy növeld a \"Speciális beállítások → Időtúllépés\" értéket, és győződj meg arról, hogy a kiválasztott forrásnyelv megegyezik a tényleges szöveggel.",
@@ -178,14 +201,12 @@
     "errorHint429": "Túllépted a kérés-sebességhatárt, kérjük próbáld újra később",
     "errorHint456": "A fordítási kvóta elfogyott erre a számlázási időszakra",
     "errorHint5xx": "Szerverhiba, kérjük próbáld újra később",
-    "errorHintRelay": "Hálózati hiba (valószínűleg CORS) — engedélyezd az \"API-továbbítást (relay)\" a \"További szolgáltatói beállítások\" alatt",
-    "errorHintRelay403": "Az API 403-as tiltott hibát adott vissza — engedélyezd az \"API-továbbítást (relay)\" a \"További szolgáltatói beállítások\" alatt",
+    "errorHintRelay": "Hálózati hiba (valószínűleg CORS) — engedélyezd az \"API-továbbítást (relay)\" a \"Fordítási szolgáltatás beállításai\" alatt",
+    "errorHintRelay403": "Az API 403-as tiltott hibát adott vissza — engedélyezd az \"API-továbbítást (relay)\" a \"Fordítási szolgáltatás beállításai\" alatt",
     "errorHintCors": "Nem érhető el ez a végpont — ellenőrizd a címet, és győződj meg arról, hogy a szolgáltatás engedélyezi a cross-origin (CORS) kéréseket. A saját üzemeltetésű átjáróknak és a helyi modelleknek ezt saját maguknak kell engedélyezniük, vagy használnod kell a saját API-továbbítódat",
     "errorHintGeminiKey": "A Gemini nem érhető el: először ellenőrizd a hálózatot (egyes hálózatok nem érik el közvetlenül a Google szolgáltatásait). Ha a hálózat rendben van, a Google 2026. június 19. óta elutasítja a korlátozás nélküli API-kulcsokat — generálj újra kulcsot az AI Studio-ban (alapértelmezetten korlátozott), vagy adj hozzá Gemini API korlátozást a régi kulcshoz a Google Cloud Console-ban",
     "rateLimitCooldown": "Sebességhatár elérve — rövid szünet, automatikus újrapróbálkozás következik",
     "faqHeading": "Gyakori kérdések",
-    "homeIndexEyebrow": "Mutató",
-    "homeCategoryEyebrow": "{n} kategória",
     "openNavigation": "Navigáció megnyitása",
     "goHome": "Ugrás a kezdőlapra",
     "primaryNav": "Fő navigáció",
@@ -197,15 +218,31 @@
     "selectLanguage": "Nyelv kiválasztása",
     "noMatchFound": "Nincs találat",
     "backToTop": "Vissza a tetejére",
-    "exportOptions": "Exportálási beállítások"
+    "exportOptions": "Exportálási beállítások",
+    "searchToolsPlaceholder": "Eszközök vagy formátumok keresése (SRT, Markdown, JSON)...",
+    "quickJump": "Gyorsugrás",
+    "recentTools": "Nemrég használt",
+    "pinnedTools": "Kitűzve",
+    "pinTool": "Eszköz kitűzése",
+    "unpinTool": "Kitűzés feloldása",
+    "featuredTranslation": "AI-fordítás",
+    "trustOpenSource": "Ingyenes és nyílt forráskódú",
+    "trustLocalFirst": "Helyi böngészős feldolgozás",
+    "trustMultiEngine": "30+ AI motor",
+    "footerTagline": "Ingyenes és nyílt forráskódú · A feldolgozás helyben, a böngészőben történik",
+    "commandPaletteHint": "↑↓ Léptetés · Enter Megnyitás · Esc Bezárás",
+    "progressProbing": "Kapcsolat ellenőrzése…",
+    "progressRateLimited": "Korlát elérve, szünet…",
+    "resumeTranslation": "Fordítás folytatása",
+    "retranslate": "Újrafordítás",
+    "batchFilesExported": "{count} fájl exportálva"
   },
   "TextSplitter": {
     "resultTooLarge": "Túl sok az eredmény (>500), az előnézet a teljesítmény érdekében el van rejtve",
     "showAnyway": "Megjelenítés így is",
     "processTextError": "Hiba a szöveg feldolgozása közben: {error}",
     "zipExported": "ZIP-ként exportálva: {count} → {fileName}",
-    "zipExportFailed": "A ZIP exportálása sikertelen: {error}",
-    "clientDescription": "Négy felosztási mód: elválasztójel, karakterszám, kínai mondatok és angol mondatok szerint. Az eredmény másolható vagy összefűzött szövegként exportálható, illetve szakaszonként külön fájlba is exportálható ({zipThreshold} szakasz felett automatikus ZIP-csomagolás). A nem UTF-8 kódolású fájlokat (pl. egyes francia vagy japán szövegeket) töltsd fel közvetlenül — a rendszer felismeri a kódolást, így elkerülhetők a hibás karakterek.",
+    "clientDescription": "Bontsd fel a hosszú szöveget elválasztó, karakterszám, kínai bekezdés vagy angol mondat szerint. Exportáld egy fájlba vagy szakaszonként külön.",
     "noExportableText": "Nem található exportálható tartalom, ellenőrizd a bemenetet",
     "splitCharacterCount": "Felosztási karakterszám",
     "exportFileName": "Exportált fájlnév",
@@ -238,16 +275,22 @@
     "mergeText": "Az összes szakaszt az összefűzési elválasztóval egyetlen szöveggé fűzi, és egyetlen szövegfájlként exportálja",
     "exportMergedText": "Összefűzött szöveg exportálása",
     "exportIndividualFiles": "Minden szakasz külön szövegfájlként exportálva; {zipThreshold} szakasz felett automatikus ZIP-csomagolás",
-    "batchExport": "Szakaszfájlok exportálása"
+    "batchExport": "Szakaszfájlok exportálása",
+    "segmentLengthStats": "Min. {min} · Átl. {avg} · Max. {max} kar.",
+    "copiedProgress": "Másolva: {copied} / {total}",
+    "viewGrid": "Rács",
+    "viewList": "Lista",
+    "downloadSegment": "Szakasz letöltése",
+    "previewHiddenHint": "Az előnézet el van rejtve — használja a fenti gombokat a másoláshoz vagy exportáláshoz"
   },
   "tools": {
     "subtitleTranslator": {
       "title": "Feliratfordító",
-      "description": "SRT, ASS, SSA, VTT, SBV, LRC feliratok kötegelt fordítása. 120+ nyelv."
+      "description": "SRT, ASS, SSA, VTT, SBV, LRC feliratok kötegelt fordítása. 130+ nyelv."
     },
     "jsonTranslate": {
       "title": "JSON többnyelvű fordító",
-      "description": "i18n nyelvi fájlok kötegelt fordítása JSONPath egyezéssel és kulcsleképezéssel"
+      "description": "i18n nyelvi fájlok kötegelt fordítása JSONPath egyezéssel és mezőleképezéssel"
     },
     "mdTranslator": {
       "title": "Markdown fordító",
@@ -264,20 +307,8 @@
           "a": "A szimbólum mód a beírt elválasztóknál vág, minden N-ediknél: állítsd a „szakaszonkénti elválasztójelek” értékét 1-re, ha mondatonként egy szakaszt szeretnél, vagy 3-ra, hogy három mondatot vonj össze — így fix méretű csomókat kapsz. A hossz mód karakterszám alapján vág; ha megadsz egy elválasztót, a vágás visszalép a legközelebbihez, hogy a mondatok épek maradjanak (a sortörések előbb szóközzé alakulnak). A kínai és az angol mód nyelvi szabályok alapján ismeri fel a mondathatárokat, soronként egy mondatot adva — ideális mondatonkénti fordításhoz vagy feliratvázlatokhoz."
         },
         {
-          "q": "Mekkora a karakterlimit, ha ChatGPT, Claude, Gemini vagy fordítóeszközök számára darabolok szöveget?",
-          "a": "Az AI modellek kontextuslimitjei (token): 200K-1M. A kínai nagyjából 1-2 karakter/token (a Claude bőkezűbb), az angol ~4 karakter/token. Fordítási limitek: a Google Translate és a DeepL ingyenes csomagja is 5000 karakter/kérés. A „Felosztási karakterszám” értékét a cél-AI tokenkapacitása alá állítsd be, némi tartalékkal."
-        },
-        {
-          "q": "Hogyan daraboljam fel a hosszú bejegyzéseket Twitter/X, Threads, Mastodon vagy Bluesky számára?",
-          "a": "Platformlimitek: Twitter/X 280 karakter, Threads 500, Mastodon 500, Bluesky 300, LinkedIn 3000, Tumblr 4096, Reddit-bejegyzés 40000, Substack-jegyzet 500. Latin betűs szövegekhez az „angol bekezdés” módot használd — ez szóhatároknál őrzi meg a mondatok épségét. Sorrendben való posztoláshoz (1/N, 2/N) az „Szakaszfájlok exportálása” opciót válaszd; három szakasznál több ZIP-ben érkezik."
-        },
-        {
           "q": "Vissza tudom fűzni a szakaszokat egyetlen szöveggé? Mi a különbség a három eredménygomb között?",
           "a": "Igen. A „Összefűzött szöveg másolása” az összes szakaszt egyetlen szövegként a vágólapra másolja; az „Összefűzött szöveg exportálása” ugyanezt egyetlen .txt fájlként menti; a „Szakaszfájlok exportálása” szakaszonként egy fájlt ír, három felett ZIP-be csomagolva. Az összefűzést az „Összefűzési elválasztó” beállítás adja — alapértéke két sortörés, támogatja a \\n, \\t és \\s escape-eket; üresen hagyva visszaáll az alapértékre. Ne feledd, hogy a hossz és a mondatmódok a sortöréseket szóközzé lapítják és eldobják az üres sorokat, így az összefűzött szöveg új kapcsolás, nem az eredeti tördelés."
-        },
-        {
-          "q": "Miután a csomók elkészültek, mely eszközökkel érdemes fordítani vagy tovább tisztítani őket?",
-          "a": "Ha a csomók i18n JSON-töredékek (kulcs szerint darabolt nyelvi fájl), a [JSON többnyelvű fordító](../json-translate) eszközzel kötegelt fordítás közben megőrizhetők a kulcsok. Markdown hosszú szövegnél (fejezetenként darabolt blogbejegyzés) a [Markdown fordító](../md-translator) használható — ez megőrzi a kódblokkokat és a Front Mattert. Nagyobb tisztításhoz (duplikátumok szűrése, regex-kinyerés, URL-ek kigyűjtése), mielőtt a csomókat az AI-nak adnád, előbb futtasd át a [Többfunkciós szövegfeldolgozó](../text-toolbox) eszközön."
         },
         {
           "q": "Hogyan kezeljem a vegyes kínai/angol szöveget vagy a nem UTF-8 fájlokat (francia ISO-8859-1, japán Shift-JIS)?",
@@ -311,7 +342,7 @@
     },
     "dataBatch": {
       "title": "Kötegelt adatfeldolgozó",
-      "description": "Excel kötegelt adatfeldolgozás — duplikációk szűrése, oszlopok kinyerése, szöveg-összefűzés, egymás után láncolt egyéni szabályok"
+      "description": "Illeszd be a táblázat adatait, hogy az első két oszlop alapján eltávolítsd az ismétlődéseket és kinyerd a harmadik oszlopot. Ha a második oszlop értéke Approved, a harmadik is számít az ismétlődések keresésekor."
     },
     "textJoiner": {
       "title": "Szövegösszefűző",
@@ -330,7 +361,7 @@
       "description": "Mezőértékek leképezése és migrálása JSONPath használatával"
     },
     "jsonValueSwapper": {
-      "title": "JSON értékcsere",
+      "title": "JSON mezőérték-felcserélő",
       "description": "Két mezőérték egykattintásos felcserélése"
     },
     "jsonNodeInserter": {
@@ -359,7 +390,7 @@
     },
     "braceExpander": {
       "title": "Zárójel-kiterjesztő",
-      "description": "Egy sablont teljes listává bontása, bash brace szintaxissal"
+      "description": "Egyetlen sablon kibontása teljes listává, Bash kapcsos zárójel-kifejtéssel kompatibilis"
     }
   },
   "navigation": {
@@ -381,7 +412,7 @@
     "title": "ToolsByAI | Ingyenes nyílt forráskódú AI fordító és adateszközök",
     "description": "ToolsByAI: 20 ingyenes nyílt forráskódú eszköz feliratok, Markdown, JSON i18n fordításhoz, valamint szöveg- és JSON-kötegelt feldolgozáshoz. 30+ AI motor.",
     "homeTitle": "ToolsByAI eszközkészlet",
-    "homeDescription": "20 eszköz fordításhoz, szöveghez, JSON-hoz és adatkonverzióhoz. Növeld a fejlesztők és alkotók hatékonyságát.",
+    "homeDescription": "Dolgozz fel szövegeket és fájlokat kötegelve, hogy kevesebb időt tölts soronkénti javítással és másolgatással.",
     "ogTitle": "ToolsByAI | Ingyenes nyílt forráskódú AI fordító és adateszközök",
     "ogDescription": "ToolsByAI: 20 ingyenes nyílt forráskódú eszköz feliratok, Markdown, JSON i18n fordításhoz, valamint szöveg- és JSON-kötegelt feldolgozáshoz. 30+ AI motor."
   },
@@ -410,7 +441,6 @@
   },
   "NotFound": {
     "title": "Az oldal nem található",
-    "description": "A felkeresett oldal nem létezik, vagy el lett mozdítva.",
-    "goHome": "Vissza a kezdőlapra"
+    "description": "A felkeresett oldal nem létezik, vagy el lett mozdítva."
   }
 }
