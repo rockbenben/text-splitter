@@ -21,6 +21,7 @@ import { useResetOnSourceChange } from "@/app/hooks/useResetOnSourceChange";
 import { useTextStats } from "@/app/hooks/useTextStats";
 import { lazyImport } from "@/app/lib/autoReload";
 import { downloadFile, getErrorMessage, getFileTypePresetConfig, parseEscapeChars, parseSpaceSeparatedItems, splitFileName, splitParagraph } from "@/app/utils";
+import { splitByLength } from "./splitByLength";
 import { CJK_SPLIT_SYMBOLS, LATIN_SPLIT_SYMBOLS, getDefaultSplitSymbols, splitBySymbolsOnly } from "./splitBySymbols";
 import styles from "./textSplitter.module.css";
 
@@ -206,48 +207,7 @@ const TextSplitter = () => {
 
     const alignSymbolList = parseSpaceSeparatedItems(alignSymbols);
     splitSeq.current++;
-    const singleLineText = sourceText.replace(/[\r\n]+/g, " ");
-    const newSplittedTexts: string[] = [];
-    const intLimit = Math.max(1, Math.ceil(limit || DEFAULT_LIMIT));
-    let start = 0;
-
-    while (start < singleLineText.length) {
-      let end = start + intLimit;
-
-      if (end < singleLineText.length && alignSymbolList.length > 0) {
-        const findSplitPoint = (symbols: string[]) => {
-          if (symbols.length === 0) return null;
-          for (let i = end - 1; i >= start; i--) {
-            if (
-              symbols.some((symbol) => {
-                if (symbol.length === 1) {
-                  return singleLineText[i] === symbol;
-                }
-                const startIndex = i - symbol.length + 1;
-                if (startIndex < start) return false;
-                return singleLineText.substring(startIndex, i + 1) === symbol;
-              })
-            ) {
-              return i + 1 < singleLineText.length ? i + 1 : end;
-            }
-          }
-          return null;
-        };
-
-        const newEnd = findSplitPoint(alignSymbolList);
-        end = newEnd || end;
-      }
-
-      end = Math.min(end, singleLineText.length);
-      if (end < singleLineText.length) {
-        const cu = singleLineText.charCodeAt(end - 1);
-        if (cu >= 0xd800 && cu <= 0xdbff) end = end - 1 > start ? end - 1 : end + 1;
-      }
-      newSplittedTexts.push(singleLineText.slice(start, end));
-      start = end;
-    }
-
-    updateResults(newSplittedTexts);
+    updateResults(splitByLength(sourceText, limit || DEFAULT_LIMIT, alignSymbolList));
   };
 
   const handleRunSplit = () => {
