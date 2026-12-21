@@ -26,8 +26,8 @@
 - **Delimiter-Aware Boundaries**: in By Length mode the optional alignment-delimiter field snaps cuts to sentence boundaries so text isn't cut mid-sentence; in By Symbol mode the delimiter field itself decides where to cut
 - **Quick Delimiter Presets**: One-click "CJK (Chinese/Japanese/Korean)" (`。 ？ ！`) and "English/Latin" (`. ? !`) buttons
 - **Escape Character Support**: `\n` (newline), `\r` (carriage return), `\t` (tab), `\s` (space), `\\` (backslash)
-- **Batch Export**: ≤ 3 segments download individually; > 3 are automatically packaged as a ZIP
-- **Merged Export**: Combine all segments into one file separated by double newlines
+- **Separate files** — save individual segments or bundle them in a ZIP.
+- **Single file** — choose TXT, Markdown, JSON, CSV or TSV.
 - **Quick Copy**: One-click copy of any segment, with a checkmark confirmation
 - **Performance Friendly**: Preview auto-hides above 500 segments to keep the page responsive (export still works)
 - **Fully Local**: Runs entirely in your browser, so even million-character files stay private
@@ -37,11 +37,11 @@
 1. Paste or upload your long text (drag in a text file).
 2. Pick a **mode**:
    - Split at delimiters (the default) → **By Symbol**
-- Fixed-size chunks (for AI input) → **By Length**
-   - Long Chinese text by paragraph → **Chinese Paragraph**
-   - Group sentences in the language of your text → **By Sentence**
+   - Fixed-size chunks (for AI input) → **Length**
+   - Long Chinese text by paragraph → **Chinese prose**
+   - Group sentences in multilingual text → **By sentence**
 3. To align cuts to delimiters (`. ? !` etc.), fill in the alignment-delimiter field in By Length mode; in By Symbol mode the delimiter field decides the cut points.
-4. Click **Split by symbol** (the button label follows the selected mode) — segments download as individual files (≤ 3) or a ZIP bundle (> 3).
+4. Split the text, review the segments, then copy or export the result.
 
 ## Four Splitting Modes
 
@@ -68,20 +68,24 @@ Detects Chinese paragraph boundaries using punctuation and line-break rules; par
 
 ### 4. By Sentence
 
-Choose the **Text language** separately from the interface language, then set **Sentences per paragraph** (default: 1). For example, set it to 9 to group a transcript into paragraphs of nine sentences. Wrapped lines are joined before splitting, and the last paragraph can be shorter. Use **Copy merged text** or **Export merged text** to keep everything in one document, with a blank line between paragraphs by default.
+Sentence detection works automatically, including in mixed-language text. Set **Sentences per paragraph** to 9 to group a transcript nine sentences at a time. Changing the count updates the preview immediately. The last group can be shorter.
+
+- **Join lines** ignores all line breaks, including blank lines.
+- **Split at blank lines** joins wrapped lines within each paragraph and restarts the count after a blank line.
+- **Split at each line** restarts the count on every line. Long lines still split by sentence count.
 
 ## Shared Settings
 
 All modes share these:
 
 - **Hide Results**: when there are many segments (auto-triggers above 500), enable this to hide the preview and keep the page responsive. Export still works regardless of visibility.
-- **Export Filename**: base name for exported files. Defaults to the uploaded file's name, or `split_text` if nothing was uploaded. A `.txt` suffix is added unless you type another.
+- **Filename** defaults to the uploaded name. In Auto mode, a typed extension takes priority. Otherwise Markdown uploads use `.md` and other input uses `.txt`.
 
 ## Export and Copy Functions
 
-- **Export Merged Text**: combine all segments into a single file, separated by double newlines.
-- **Batch Export**: ≤ 3 segments download individually; > 3 are bundled into a single `<filename>_split_files.zip` automatically.
-- **Per-Segment Copy**: each segment card has a copy button; the icon flips to a checkmark on success.
+- **Copy full text** and single-file TXT or Markdown exports join segments with a blank line by default. Change the merge separator to customize this.
+- **Structured exports** save segments as a JSON array or one row per segment in CSV or TSV.
+- **Individual segments** have their own copy and download buttons.
 
 ## Common Patterns
 
@@ -92,11 +96,11 @@ All modes share these:
 
 ## FAQ
 
-**What's the difference between the four splitting modes?** "By Symbol" cuts at delimiters alone; "By Length" cuts into fixed-size blocks (default 5000) and optionally snaps the boundaries to a delimiter; "Chinese Paragraph" / "By Sentence" run language-aware sentence detection — Chinese uses punctuation rules, By Sentence uses the browser's built-in Intl.Segmenter for the selected text language. Text without usable sentence punctuation may stay in one segment.
+**How do I choose a mode?** Use Symbol for explicit delimiters, Length for a character limit, Chinese prose for dialogue and lists, and By sentence for a fixed number of sentences per group.
 
 **Do the two delimiter fields do the same thing?** No — each mode has its own field and they are independent. **By Symbol** uses the *delimiter* to decide where to cut (every Nth one). **By Length** uses the optional *alignment delimiter* only to snap the boundaries of a length-based chunk; leave it empty and the text is hard-chunked.
 
-**When does batch export package as ZIP?** Above 3 segments. ≤ 3 segments download as individual files; > 3 are bundled into a single `<filename>_split_files.zip` to avoid spamming your downloads folder.
+**When do I get a ZIP?** Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine. Export one combined file or one per segment in TXT, Markdown, JSON, CSV or TSV. ZIP is optional for two or three separate segments and automatic from four. After a failure, **Save remaining segments** skips files you already saved.
 
 **Why does the preview hide automatically sometimes?** When the result exceeds 500 segments, the preview is auto-hidden to keep the page responsive. Click "Show Anyway" to render it, or just use the export buttons (which work regardless of visibility). You can also force-hide via the "Hide results" toggle in the config.
 
