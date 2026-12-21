@@ -107,12 +107,12 @@
     "showAnyway": "Afficher quand même",
     "processTextError": "Erreur lors du traitement du texte : {error}",
     "zipExported": "Exporté en ZIP : {count} → {fileName}",
-    "clientDescription": "Découpez un texte long selon un séparateur, un nombre de caractères, les paragraphes chinois ou les phrases anglaises. Exportez le tout dans un fichier ou chaque segment séparément.",
+    "clientDescription": "Découpez un texte long par séparateur, longueur ou phrase. Exportez le tout ou des segments séparés.",
     "noExportableText": "Aucun contenu exportable détecté, vérifiez l'entrée",
     "splitCharacterCount": "Caractères par segment",
     "exportFileName": "Nom fichier export",
     "customSplitSymbol": "Séparateurs",
-    "symbolNoMatch": "Aucun séparateur n'apparaît dans le texte, rien n'a donc été découpé. Utilisez la ponctuation de votre langue ou passez à « Paragraphe chinois » ou « Paragraphe anglais »",
+    "symbolNoMatch": "Aucun séparateur trouvé. Essayez la ponctuation du texte ou passez à « Par phrase ».",
     "chineseEndingSymbol": "CJK (chinois/japonais/coréen)",
     "englishEndingSymbol": "Anglais/Latin",
     "splitBySymbol": "Diviser par symbole",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Découpe le texte en blocs d'un nombre de caractères. Si vous remplissez des délimiteurs ci-dessous, les coupes s'ajustent au plus proche pour ne pas couper les phrases.",
     "splitByChineseParagraph": "Paragraphe chinois",
     "splitByChineseParagraphTooltip": "Détecte les limites selon la ponctuation et les règles de paragraphe chinoises, puis découpe",
-    "splitByEnglishParagraph": "Paragraphe anglais",
+    "splitBySentence": "Découper par phrase",
     "modeSymbol": "Symbole",
     "modeLength": "Longueur",
     "modeChinese": "Chinois",
-    "modeEnglish": "Anglais",
-    "splitByEnglishParagraphTooltip": "Découpe en phrases anglaises via le NLP, une par ligne",
+    "modeSentences": "Par phrase",
+    "sentenceLanguage": "Langue du texte",
+    "sentencesPerSegment": "Phrases par paragraphe",
+    "splitBySentenceHint": "Détectez les phrases dans la langue du texte et regroupez-les en paragraphes",
     "splitText": "Diviser",
     "segment": "Segment",
     "textSplit": "Division terminée",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Comment choisir parmi les quatre modes, et à quoi sert « séparateurs par segment » ?",
-          "a": "Le mode Symbole coupe aux séparateurs saisis, tous les N : à 1, une phrase par segment ; à 3, trois phrases regroupées — pratique pour des blocs réguliers. Le mode Longueur coupe au nombre de caractères ; avec un séparateur, la coupe recule jusqu'au plus proche pour ne pas trancher une phrase (les retours à la ligne deviennent des espaces). Les modes Chinois et Anglais détectent les phrases selon la langue, une par ligne — idéal pour la traduction phrase à phrase ou les sous-titres."
+          "a": "Le mode séparateur coupe après un nombre donné de séparateurs. Le mode longueur compte les caractères. Le mode chinois applique les règles de paragraphes chinoises. Dans « Par phrase », choisissez la langue du texte et le nombre de phrases par paragraphe."
         },
         {
           "q": "Puis-je refusionner les segments en un seul texte ? Quelle est la différence entre les trois boutons de résultat ?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Quatre modes : par séparateur, par nombre de caractères, phrases chinoises, phrases anglaises",
+        "Détection multilingue des phrases, avec un nombre réglable par paragraphe",
         "« Séparateurs par segment » regroupe des phrases voisines pour régler la granularité",
         "En mode longueur, le point de coupe s'aligne sur le séparateur le plus proche",
         "Copier ou exporter le texte fusionné ; séparateur de fusion avec \\n et \\t",

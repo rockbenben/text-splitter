@@ -107,12 +107,12 @@
     "showAnyway": "Megjelenítés így is",
     "processTextError": "Hiba a szöveg feldolgozása közben: {error}",
     "zipExported": "ZIP-ként exportálva: {count} → {fileName}",
-    "clientDescription": "Bontsd fel a hosszú szöveget elválasztó, karakterszám, kínai bekezdés vagy angol mondat szerint. Exportáld egy fájlba vagy szakaszonként külön.",
+    "clientDescription": "Hosszú szöveg felosztása elválasztó, hossz vagy mondat szerint; exportálás egy fájlba vagy részenként.",
     "noExportableText": "Nem található exportálható tartalom, ellenőrizd a bemenetet",
     "splitCharacterCount": "Felosztási karakterszám",
     "exportFileName": "Exportált fájlnév",
     "customSplitSymbol": "Elválasztójelek",
-    "symbolNoMatch": "Az elválasztójelek egyike sem szerepel a szövegben, ezért nem történt felosztás. Használj a nyelvnek megfelelő mondatvégi írásjelet, vagy váltsd át a „Kínai bekezdés” / „Angol bekezdés” módra",
+    "symbolNoMatch": "Nincs egyező elválasztó. Próbáld a szövegben szereplő írásjeleket, vagy válts a „Mondatonként” módra.",
     "chineseEndingSymbol": "CJK (kínai, japán, koreai)",
     "englishEndingSymbol": "Angol/latin",
     "splitBySymbol": "Felosztás jel szerint",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "A szöveget karakterszám szerinti blokkokra bontja. Ha alább megadsz elválasztójeleket, a vágási pontok a legközelebbi elválasztójelhez igazodnak, így nem szakadnak el a mondatok.",
     "splitByChineseParagraph": "Kínai bekezdés",
     "splitByChineseParagraphTooltip": "A határok felismerése kínai írásjelek és bekezdésszabályok alapján, majd felosztás",
-    "splitByEnglishParagraph": "Angol bekezdés",
+    "splitBySentence": "Felosztás mondatok szerint",
     "modeSymbol": "Jel",
     "modeLength": "Hossz",
     "modeChinese": "Kínai",
-    "modeEnglish": "Angol",
-    "splitByEnglishParagraphTooltip": "NLP-vel angol mondatokra bontja, soronként egyet",
+    "modeSentences": "Mondatonként",
+    "sentenceLanguage": "A szöveg nyelve",
+    "sentencesPerSegment": "Mondatok száma bekezdésenként",
+    "splitBySentenceHint": "A szöveg nyelve szerint felismeri, majd bekezdésekbe csoportosítja a mondatokat",
     "splitText": "Felosztás indítása",
     "segment": "Szakasz",
     "textSplit": "A felosztás kész",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Hogyan válasszak a négy darabolási mód közül, és mit csinál a „szakaszonkénti elválasztójelek”?",
-          "a": "A szimbólum mód a beírt elválasztóknál vág, minden N-ediknél: állítsd a „szakaszonkénti elválasztójelek” értékét 1-re, ha mondatonként egy szakaszt szeretnél, vagy 3-ra, hogy három mondatot vonj össze — így fix méretű csomókat kapsz. A hossz mód karakterszám alapján vág; ha megadsz egy elválasztót, a vágás visszalép a legközelebbihez, hogy a mondatok épek maradjanak (a sortörések előbb szóközzé alakulnak). A kínai és az angol mód nyelvi szabályok alapján ismeri fel a mondathatárokat, soronként egy mondatot adva — ideális mondatonkénti fordításhoz vagy feliratvázlatokhoz."
+          "a": "Az elválasztó mód adott számú elválasztó után, a hossz mód karakterszám alapján vág. A kínai mód kínai bekezdésszabályokat használ. A „Mondatonként” módban a szöveg nyelve és a bekezdésenkénti mondatszám is megadható."
         },
         {
           "q": "Vissza tudom fűzni a szakaszokat egyetlen szöveggé? Mi a különbség a három eredménygomb között?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Négy darabolási mód: elválasztó, karakterszám, kínai mondatok és angol mondatok szerint",
+        "Többnyelvű mondatfelismerés, állítható bekezdésenkénti mondatszámmal",
         "A „szakaszonkénti elválasztójelek” a szomszédos mondatokat egy csomóba vonja, így szabályozható a granularitás",
         "A karakterszám szerinti vágás a legközelebbi elválasztóhoz igazodik, így a mondatok soha nem szakadnak meg félúton",
         "Az összefűzött szöveg másolható vagy exportálható; az összefűzési elválasztó támogatja a \\n és \\t escape-eket",

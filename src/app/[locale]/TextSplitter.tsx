@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, App, Button, Input, InputNumber, Segmented, Space, Spin, Switch, Tooltip, Typography } from "antd";
+import { Alert, App, Button, Input, InputNumber, Segmented, Select, Space, Spin, Switch, Tooltip, Typography } from "antd";
 import {
   AppstoreOutlined,
   CheckOutlined,
@@ -22,6 +22,8 @@ import { useTextStats } from "@/app/hooks/useTextStats";
 import { lazyImport } from "@/app/lib/autoReload";
 import { downloadFile, getErrorMessage, getFileTypePresetConfig, parseEscapeChars, parseSpaceSeparatedItems, splitFileName, splitParagraph } from "@/app/utils";
 import { splitByLength } from "./splitByLength";
+import { ALL_LOCALES, type AppLocale } from "@/i18n/locales";
+import { resolveSentenceLocale, splitSentences } from "./splitSentences";
 import { CJK_SPLIT_SYMBOLS, LATIN_SPLIT_SYMBOLS, getDefaultSplitSymbols, splitBySymbolsOnly } from "./splitBySymbols";
 import styles from "./textSplitter.module.css";
 
@@ -37,13 +39,14 @@ const LENGTH_PRESETS = [1000, 2000, 5000, 10000] as const;
 // 分段导出超过这个段数就打 ZIP。
 export const ZIP_THRESHOLD = 3;
 
+// Keep the persisted value of the former English mode for existing settings.
 type SplitMode = "symbol" | "count" | "cn-paragraph" | "en-paragraph";
 
 const SPLIT_MODES: { value: SplitMode; labelKey: string; hintKey: string; actionKey: string }[] = [
   { value: "symbol", labelKey: "modeSymbol", hintKey: "splitBySymbolHint", actionKey: "splitBySymbol" },
   { value: "count", labelKey: "modeLength", hintKey: "splitByLengthHint", actionKey: "splitText" },
   { value: "cn-paragraph", labelKey: "modeChinese", hintKey: "splitByChineseParagraphTooltip", actionKey: "splitByChineseParagraph" },
-  { value: "en-paragraph", labelKey: "modeEnglish", hintKey: "splitByEnglishParagraphTooltip", actionKey: "splitByEnglishParagraph" },
+  { value: "en-paragraph", labelKey: "modeSentences", hintKey: "splitBySentenceHint", actionKey: "splitBySentence" },
 ];
 
 const TextSplitter = () => {
@@ -68,6 +71,12 @@ const TextSplitter = () => {
   const [hideResults, setHideResults] = useLocalStorage("text-splitter-hideResults", false);
   const [mode, setMode] = useLocalStorage<SplitMode>("text-splitter-mode", "symbol");
   const [symbolInterval, setSymbolInterval] = useLocalStorage<number | null>("text-splitter-symbolInterval", 1);
+  const [sentencesPerSegment, setSentencesPerSegment] = useLocalStorage<number | null>("text-splitter-sentencesPerSegment", 1);
+  const [sentenceLocale, setSentenceLocale] = useLocalStorage<AppLocale>("text-splitter-sentenceLocale", "en");
+  const sentenceLanguageOptions = useMemo(() => {
+    const names = new Intl.DisplayNames(locale, { type: "language" });
+    return ALL_LOCALES.map((value) => ({ value, label: names.of(value) ?? value }));
+  }, [locale]);
   const [viewMode, setViewMode] = useLocalStorage<"grid" | "list">("text-splitter-viewMode", "grid");
 
   const upload = useFileUpload();
@@ -156,13 +165,10 @@ const TextSplitter = () => {
     const seq = ++splitSeq.current;
     setSplitting(true);
     try {
-      const processedText = await splitParagraph(sourceText, method);
+      const paragraphs = method === "en"
+        ? splitSentences(sourceText, sentencesPerSegment ?? 1, sentenceLocale)
+        : (await splitParagraph(sourceText, "cn")).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
       if (!mounted.current || seq !== splitSeq.current) return;
-
-      const paragraphs = processedText
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter((line) => line.length > 0);
 
       updateResults(paragraphs);
     } catch (error: unknown) {
@@ -390,7 +396,7 @@ const TextSplitter = () => {
 
           {/* Row 2: Mode parameters + quick presets + primary split CTA */}
           <div className={styles.hubParams}>
-            {(mode === "symbol" || mode === "count") && (
+            {mode !== "cn-paragraph" && (
               <div className={styles.paramFields}>
                 {mode === "symbol" && (
                   <>
@@ -411,6 +417,38 @@ const TextSplitter = () => {
                         placeholder="1"
                         className="!w-full"
                         aria-label={tSplitter("symbolInterval")}
+                      />
+                    </div>
+                  </>
+                )}
+
+                {mode === "en-paragraph" && (
+                  <>
+                    <div className={`${styles.fieldGroup} ${styles.fieldCompact}`}>
+                      <div className={styles.fieldLabelRow}>
+                        <label htmlFor="text-splitter-sentence-language">{tSplitter("sentenceLanguage")}</label>
+                      </div>
+                      <Select
+                        id="text-splitter-sentence-language"
+                        value={resolveSentenceLocale(sentenceLocale)}
+                        onChange={setSentenceLocale}
+                        options={sentenceLanguageOptions}
+                        disabled={locked}
+                      />
+                    </div>
+                    <div className={`${styles.fieldGroup} ${styles.fieldCompact}`}>
+                      <div className={styles.fieldLabelRow}>
+                        <label htmlFor="text-splitter-sentence-count">{tSplitter("sentencesPerSegment")}</label>
+                      </div>
+                      <InputNumber
+                        id="text-splitter-sentence-count"
+                        min={1}
+                        precision={0}
+                        disabled={locked}
+                        value={sentencesPerSegment}
+                        onChange={setSentencesPerSegment}
+                        placeholder="1"
+                        className="!w-full"
                       />
                     </div>
                   </>

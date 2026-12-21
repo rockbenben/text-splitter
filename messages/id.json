@@ -107,12 +107,12 @@
     "showAnyway": "Tetap tampilkan",
     "processTextError": "Kesalahan saat memproses teks: {error}",
     "zipExported": "Diekspor sebagai ZIP: {count} → {fileName}",
-    "clientDescription": "Pisahkan teks panjang menurut pemisah, jumlah karakter, paragraf bahasa Tionghoa, atau kalimat bahasa Inggris. Ekspor sebagai satu berkas atau ekspor setiap segmen secara terpisah.",
+    "clientDescription": "Pisahkan teks panjang berdasarkan pemisah, panjang, atau kalimat. Ekspor sebagai satu file atau beberapa bagian.",
     "noExportableText": "Tidak ada konten yang dapat diekspor terdeteksi, periksa input",
     "splitCharacterCount": "Karakter per Segmen",
     "exportFileName": "Nama File Ekspor",
     "customSplitSymbol": "Pemisah",
-    "symbolNoMatch": "Tidak ada pemisah yang muncul dalam teks, jadi tidak ada yang dibagi. Gunakan tanda baca bahasa Anda atau beralih ke mode «Paragraf Mandarin» atau «Paragraf Inggris»",
+    "symbolNoMatch": "Tidak ada pemisah yang cocok. Gunakan tanda baca di dalam teks atau pilih “Per kalimat”.",
     "chineseEndingSymbol": "CJK (Tionghoa/Jepang/Korea)",
     "englishEndingSymbol": "Inggris/Latin",
     "splitBySymbol": "Bagi Berdasarkan Simbol",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Membagi teks menjadi blok berdasarkan jumlah karakter. Jika mengisi pemisah di bawah, titik potong menyesuaikan ke pemisah terdekat agar kalimat tidak terpotong.",
     "splitByChineseParagraph": "Paragraf Mandarin",
     "splitByChineseParagraphTooltip": "Deteksi batas berdasarkan tanda baca dan aturan paragraf Tionghoa, lalu bagi",
-    "splitByEnglishParagraph": "Paragraf Inggris",
+    "splitBySentence": "Pisahkan per kalimat",
     "modeSymbol": "Simbol",
     "modeLength": "Panjang",
     "modeChinese": "Mandarin",
-    "modeEnglish": "Inggris",
-    "splitByEnglishParagraphTooltip": "Bagi menjadi kalimat bahasa Inggris melalui NLP, satu per baris",
+    "modeSentences": "Per kalimat",
+    "sentenceLanguage": "Bahasa teks",
+    "sentencesPerSegment": "Jumlah kalimat per paragraf",
+    "splitBySentenceHint": "Kenali kalimat sesuai bahasa teks, lalu kelompokkan menjadi paragraf",
     "splitText": "Bagi",
     "segment": "Segmen",
     "textSplit": "Pembagian Selesai",
@@ -189,7 +191,7 @@
       "faq": [
         {
           "q": "Bagaimana memilih di antara empat mode, dan apa fungsi «pemisah per segmen»?",
-          "a": "Mode Simbol memotong di pemisah yang Anda isi, setiap N sekali: isi 1 berarti satu kalimat satu segmen, isi 3 menggabungkan tiga kalimat — praktis untuk blok seragam. Mode Panjang memotong per jumlah karakter; bila ada pemisah, titik potong mundur ke yang terdekat agar kalimat tidak terbelah (baris baru jadi spasi dulu). Mode Mandarin dan Inggris mendeteksi batas kalimat menurut bahasa, satu kalimat per baris — cocok untuk terjemahan per kalimat atau subtitel."
+          "a": "Mode pemisah memotong setelah sejumlah pemisah, sedangkan mode panjang menghitung karakter. Mode Mandarin memakai aturan paragraf Mandarin. Pada mode “Per kalimat”, pilih bahasa teks dan jumlah kalimat per paragraf."
         },
         {
           "q": "Bisakah segmen digabung kembali jadi satu teks? Apa beda ketiga tombol hasil?",
@@ -205,7 +207,7 @@
         }
       ],
       "features": [
-        "Empat mode: per pemisah, per jumlah karakter, kalimat Cina, kalimat Inggris",
+        "Deteksi kalimat multibahasa dengan jumlah kalimat per paragraf yang bisa diatur",
         "«Pemisah per segmen» menggabungkan kalimat berdekatan untuk mengatur granularitas",
         "Saat memotong per karakter, titik potong menempel ke pemisah terdekat",
         "Salin atau ekspor teks gabungan; pemisah gabungan mendukung \\n dan \\t",

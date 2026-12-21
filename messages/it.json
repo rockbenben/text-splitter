@@ -107,12 +107,12 @@
     "showAnyway": "Mostra comunque",
     "processTextError": "Errore durante l'elaborazione del testo: {error}",
     "zipExported": "Esportato come ZIP: {count} → {fileName}",
-    "clientDescription": "Dividi un testo lungo per separatore, numero di caratteri, paragrafi in cinese o frasi in inglese. Esporta tutto in un file o ogni segmento separatamente.",
+    "clientDescription": "Dividi testi lunghi per separatore, lunghezza o frase. Esporta un file unico o segmenti separati.",
     "noExportableText": "Nessun contenuto esportabile rilevato, verifica input",
     "splitCharacterCount": "Caratteri per Segmento",
     "exportFileName": "Nome File Export",
     "customSplitSymbol": "Separatori",
-    "symbolNoMatch": "Nessun separatore compare nel testo, quindi non è stato diviso nulla. Usa la punteggiatura della tua lingua oppure passa a «Paragrafo Cinese» o «Paragrafo Inglese»",
+    "symbolNoMatch": "Nessun separatore trovato. Prova la punteggiatura del testo o passa a «Per frase».",
     "chineseEndingSymbol": "CJK (cinese/giapponese/coreano)",
     "englishEndingSymbol": "Inglese/Latino",
     "splitBySymbol": "Dividi per Simbolo",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Divide il testo in blocchi per numero di caratteri. Se inserisci dei delimitatori sotto, i tagli si allineano al più vicino per non tagliare le frasi.",
     "splitByChineseParagraph": "Paragrafo Cinese",
     "splitByChineseParagraphTooltip": "Rileva i confini in base alla punteggiatura e alle regole dei paragrafi cinesi, poi divide",
-    "splitByEnglishParagraph": "Paragrafo Inglese",
+    "splitBySentence": "Dividi per frase",
     "modeSymbol": "Simbolo",
     "modeLength": "Lunghezza",
     "modeChinese": "Cinese",
-    "modeEnglish": "Inglese",
-    "splitByEnglishParagraphTooltip": "Divide in frasi inglesi tramite NLP, una per riga",
+    "modeSentences": "Per frase",
+    "sentenceLanguage": "Lingua del testo",
+    "sentencesPerSegment": "Frasi per paragrafo",
+    "splitBySentenceHint": "Rileva le frasi nella lingua del testo e raggruppale in paragrafi",
     "splitText": "Dividi",
     "segment": "Segmento",
     "textSplit": "Divisione Completata",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Come scelgo tra le quattro modalità e a cosa serve «separatori per segmento»?",
-          "a": "La modalità Simbolo taglia sui separatori inseriti, ogni N: con 1 ogni frase è un segmento, con 3 se ne accorpano tre — utile per blocchi regolari. La modalità Lunghezza taglia per caratteri; con un separatore il taglio arretra al più vicino per non spezzare la frase (gli a capo diventano spazi). Le modalità Cinese e Inglese individuano le frasi secondo la lingua, una per riga — ideale per traduzioni frase per frase o sottotitoli."
+          "a": "Il modo per separatore taglia dopo un numero stabilito di separatori; quello per lunghezza conta i caratteri. Il modo cinese segue le regole dei paragrafi cinesi. In «Per frase», scegli la lingua del testo e quante frasi inserire in ogni paragrafo."
         },
         {
           "q": "Posso riunire i segmenti in un unico testo? Che differenza c'è tra i tre pulsanti dei risultati?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Quattro modalità: per separatore, per numero di caratteri, frasi cinesi, frasi inglesi",
+        "Riconoscimento delle frasi in più lingue, con numero di frasi per paragrafo configurabile",
         "«Separatori per segmento» accorpa frasi vicine per regolare la granularità",
         "Tagliando per caratteri, il punto di taglio si aggancia al separatore più vicino",
         "Copia o esporta il testo unito; separatore di unione con \\n e \\t",

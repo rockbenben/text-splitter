@@ -107,12 +107,12 @@
     "showAnyway": "Mostrar mesmo assim",
     "processTextError": "Erro ao processar o texto: {error}",
     "zipExported": "Exportado como ZIP: {count} → {fileName}",
-    "clientDescription": "Divida textos longos por delimitador, número de caracteres, parágrafos em chinês ou frases em inglês. Exporte tudo em um arquivo ou cada trecho separadamente.",
+    "clientDescription": "Divida textos longos por separador, comprimento ou frase. Exporte tudo em um arquivo ou em partes.",
     "noExportableText": "Nenhum conteúdo exportável detectado, verifique entrada",
     "splitCharacterCount": "Caracteres por Segmento",
     "exportFileName": "Nome Arquivo Export",
     "customSplitSymbol": "Separadores",
-    "symbolNoMatch": "Nenhum separador aparece no texto, então nada foi dividido. Use a pontuação do seu idioma ou mude para «Parágrafo Chinês» ou «Parágrafo Inglês»",
+    "symbolNoMatch": "Nenhum separador encontrado. Use a pontuação do texto ou mude para “Por frase”.",
     "chineseEndingSymbol": "CJK (chinês/japonês/coreano)",
     "englishEndingSymbol": "Inglês/Latim",
     "splitBySymbol": "Dividir por Símbolo",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Divide o texto em blocos por número de caracteres. Se preencher os separadores abaixo, os cortes se alinham ao mais próximo para não cortar frases.",
     "splitByChineseParagraph": "Parágrafo Chinês",
     "splitByChineseParagraphTooltip": "Detecta os limites pela pontuação e regras de parágrafo do chinês e depois divide",
-    "splitByEnglishParagraph": "Parágrafo Inglês",
+    "splitBySentence": "Dividir por frase",
     "modeSymbol": "Símbolo",
     "modeLength": "Comprimento",
     "modeChinese": "Chinês",
-    "modeEnglish": "Inglês",
-    "splitByEnglishParagraphTooltip": "Divide em frases em inglês via NLP, uma por linha",
+    "modeSentences": "Por frase",
+    "sentenceLanguage": "Idioma do texto",
+    "sentencesPerSegment": "Frases por parágrafo",
+    "splitBySentenceHint": "Identifique as frases no idioma do texto e agrupe-as em parágrafos",
     "splitText": "Dividir",
     "segment": "Segmento",
     "textSplit": "Divisão Completa",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Como escolher entre os quatro modos e para que serve «separadores por segmento»?",
-          "a": "O modo Símbolo corta nos separadores digitados, a cada N: com 1 cada frase vira um segmento; com 3 três frases são agrupadas — útil para blocos regulares. O modo Comprimento corta por caracteres; havendo separador, o corte recua até o mais próximo para não partir a frase (as quebras de linha viram espaços). Os modos Chinês e Inglês detectam frases pelo idioma, uma por linha — ideal para tradução frase a frase ou legendas."
+          "a": "O modo por separador corta após a quantidade indicada de separadores; o modo por comprimento conta caracteres. O modo chinês segue as regras de parágrafos do chinês. Em “Por frase”, selecione o idioma e o número de frases por parágrafo."
         },
         {
           "q": "Posso juntar os segmentos de volta em um texto? Qual a diferença entre os três botões de resultado?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Quatro modos: por separador, por número de caracteres, frases chinesas, frases inglesas",
+        "Detecção de frases em vários idiomas com quantidade ajustável por parágrafo",
         "«Separadores por segmento» agrupa frases vizinhas para ajustar a granularidade",
         "Ao cortar por caracteres, o ponto de corte encaixa no separador mais próximo",
         "Copiar ou exportar o texto mesclado; separador de mesclagem com \\n e \\t",

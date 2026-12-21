@@ -107,12 +107,12 @@
     "showAnyway": "Trotzdem anzeigen",
     "processTextError": "Fehler bei der Textverarbeitung: {error}",
     "zipExported": "Als ZIP exportiert: {count} → {fileName}",
-    "clientDescription": "Lange Texte nach Trennzeichen, Zeichenzahl, chinesischen Absätzen oder englischen Sätzen teilen. Als eine Datei oder einzeln exportieren.",
+    "clientDescription": "Lange Texte nach Trennzeichen, Länge oder Sätzen teilen und zusammen oder einzeln exportieren.",
     "noExportableText": "Kein exportierbarer Inhalt erkannt, bitte Eingabe prüfen",
     "splitCharacterCount": "Zeichenzahl pro Segment",
     "exportFileName": "Export-Dateiname",
     "customSplitSymbol": "Trennzeichen",
-    "symbolNoMatch": "Keines der Trennzeichen kommt im Text vor, daher wurde nichts geteilt. Verwende Satzzeichen deiner Sprache oder wechsle zu „Chinesische Absätze“ bzw. „Englische Absätze“",
+    "symbolNoMatch": "Keine passenden Trennzeichen gefunden. Nutze die Satzzeichen im Text oder wechsle zu „Nach Sätzen“.",
     "chineseEndingSymbol": "CJK (Chinesisch/Japanisch/Koreanisch)",
     "englishEndingSymbol": "Englisch/Latein",
     "splitBySymbol": "Nach Symbol teilen",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Text nach Zeichenanzahl in Blöcke aufteilen. Wenn Sie unten Trennzeichen eingeben, rasten die Trennstellen am nächstgelegenen Trennzeichen ein, damit Sätze nicht abgeschnitten werden.",
     "splitByChineseParagraph": "Chinesische Absätze",
     "splitByChineseParagraphTooltip": "Grenzen anhand chinesischer Satzzeichen und Absatzregeln erkennen und dann aufteilen",
-    "splitByEnglishParagraph": "Englische Absätze",
+    "splitBySentence": "Nach Sätzen teilen",
     "modeSymbol": "Symbol",
     "modeLength": "Länge",
     "modeChinese": "Chinesisch",
-    "modeEnglish": "Englisch",
-    "splitByEnglishParagraphTooltip": "Per NLP in englische Sätze aufteilen, ein Satz pro Zeile",
+    "modeSentences": "Nach Sätzen",
+    "sentenceLanguage": "Textsprache",
+    "sentencesPerSegment": "Sätze pro Absatz",
+    "splitBySentenceHint": "Sätze in der Textsprache erkennen und zu Absätzen gruppieren",
     "splitText": "Teilen starten",
     "segment": "Segment",
     "textSplit": "Teilung abgeschlossen",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Wie wähle ich zwischen den vier Modi, und was bewirkt „Trennzeichen pro Segment“?",
-          "a": "Der Symbol-Modus schneidet an den eingegebenen Trennzeichen, alle N davon: 1 ergibt einen Satz je Segment, 3 fasst drei Sätze zusammen — gut für gleichmäßige Blöcke. Der Längen-Modus schneidet nach Zeichenzahl; mit Trennzeichen springt der Schnitt zum nächsten zurück, sodass Sätze ganz bleiben (Umbrüche werden zu Leerzeichen). Chinesisch und Englisch erkennen Satzgrenzen sprachbasiert, ein Satz pro Zeile — ideal für satzweise Übersetzung oder Untertitel."
+          "a": "Der Trennzeichenmodus schneidet nach einer festgelegten Anzahl von Trennzeichen, der Längenmodus nach Zeichenzahl. Der chinesische Modus nutzt chinesische Absatzregeln. Unter „Nach Sätzen“ wählst du die Textsprache und die Satzanzahl pro Absatz."
         },
         {
           "q": "Kann ich die Segmente wieder zusammenführen? Was unterscheidet die drei Ergebnis-Schaltflächen?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Vier Modi: nach Trennzeichen, nach Zeichenzahl, chinesische Sätze, englische Sätze",
+        "Mehrsprachige Satzerkennung mit einstellbarer Satzanzahl pro Absatz",
         "„Trennzeichen pro Segment“ fasst benachbarte Sätze zu einem Block zusammen",
         "Bei Zeichenzahl-Schnitten rastet der Schnittpunkt am nächsten Trennzeichen ein",
         "Zusammengeführten Text kopieren oder exportieren; Trennzeichen mit \\n und \\t",

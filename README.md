@@ -2,7 +2,7 @@
 ✂️ Text Splitter
 </h1>
 <p align="center">
-    <em>Split overlong text by length or by Chinese/English sentence boundaries, to feed models with a character cap</em>
+    <em>Split overlong text by length or by sentence boundaries in multiple languages, to feed models with a character cap</em>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <a href="https://tools.newzone.top/en/text-splitter"><img src="https://img.shields.io/badge/Live%20Demo-text--splitter-blue" alt="Live Demo"></a>
 </p>
 
-**Text Splitter** cuts one overlong piece of text into chunks you can feed in one at a time — useful for ChatGPT, DeepSeek, Claude and other models with a per-message character cap, and equally for splitting documents or long social posts. Four modes — by symbol, by length, Chinese paragraph, English paragraph — with delimiter-aware cut points (escapes like `\n` and `\t` supported); download the chunks one by one or as a ZIP. Everything runs entirely in your browser — no servers, no uploads.
+**Text Splitter** cuts one overlong piece of text into chunks you can feed in one at a time — useful for ChatGPT, DeepSeek, Claude and other models with a per-message character cap, and equally for splitting documents or long social posts. Four modes — by symbol, by length, Chinese paragraph, sentence — with delimiter-aware cut points (escapes like `\n` and `\t` supported); download the chunks one by one or as a ZIP. Everything runs entirely in your browser — no servers, no uploads.
 
 👉 **Try it online**: <https://tools.newzone.top/en/text-splitter>
 
@@ -22,7 +22,7 @@
 
 ## Key Features
 
-- **Four Splitting Modes**: By Symbol, By Length, Chinese Paragraph, and English Paragraph, switched with a Segmented control that only shows the active mode's settings
+- **Four Splitting Modes**: By Symbol, By Length, Chinese Paragraph, and By Sentence, switched with a Segmented control that only shows the active mode's settings
 - **Delimiter-Aware Boundaries**: in By Length mode the optional alignment-delimiter field snaps cuts to sentence boundaries so text isn't cut mid-sentence; in By Symbol mode the delimiter field itself decides where to cut
 - **Quick Delimiter Presets**: One-click "CJK (Chinese/Japanese/Korean)" (`。 ？ ！`) and "English/Latin" (`. ? !`) buttons
 - **Escape Character Support**: `\n` (newline), `\r` (carriage return), `\t` (tab), `\s` (space), `\\` (backslash)
@@ -39,7 +39,7 @@
    - Split at delimiters (the default) → **By Symbol**
 - Fixed-size chunks (for AI input) → **By Length**
    - Long Chinese text by paragraph → **Chinese Paragraph**
-   - English text by sentence → **English Paragraph**
+   - Group sentences in the language of your text → **By Sentence**
 3. To align cuts to delimiters (`. ? !` etc.), fill in the alignment-delimiter field in By Length mode; in By Symbol mode the delimiter field decides the cut points.
 4. Click **Split by symbol** (the button label follows the selected mode) — segments download as individual files (≤ 3) or a ZIP bundle (> 3).
 
@@ -66,9 +66,9 @@ Chunks text into blocks of a given character count (default 5000 — the per-req
 
 Detects Chinese paragraph boundaries using punctuation and line-break rules; paragraph interiors are preserved. Designed for Chinese articles, blog posts, and other content where paragraph integrity matters.
 
-### 4. English Paragraph
+### 4. By Sentence
 
-Uses the browser's built-in Intl.Segmenter sentence segmentation to detect paragraph boundaries. Good for documents, emails, and papers.
+Choose the **Text language** separately from the interface language, then set **Sentences per paragraph** (default: 1). For example, set it to 9 to group a transcript into paragraphs of nine sentences. Wrapped lines are joined before splitting, and the last paragraph can be shorter. Use **Copy merged text** or **Export merged text** to keep everything in one document, with a blank line between paragraphs by default.
 
 ## Shared Settings
 
@@ -87,12 +87,12 @@ All modes share these:
 
 - **LLM Context Prep**: length 2000–4000 with the alignment delimiter `。 ？ ！` or `. ? !` — boundaries auto-snap to sentence ends
 - **Sentence-Level Split**: use **By Symbol** mode with delimiters `。 ？ ！` (or `. ? !`) — one split at each delimiter
-- **Paragraph-Level Split**: use Chinese Paragraph or English Paragraph mode
+- **Paragraph-Level Split**: use Chinese Paragraph for Chinese layout rules, or By Sentence to group a fixed number of sentences
 - **Code / Markdown Split**: By Length mode with the alignment delimiter `\n\n` (literal `\n` supported)
 
 ## FAQ
 
-**What's the difference between the four splitting modes?** "By Symbol" cuts at delimiters alone; "By Length" cuts into fixed-size blocks (default 5000) and optionally snaps the boundaries to a delimiter; "Chinese Paragraph" / "English Paragraph" run language-aware sentence detection — Chinese uses punctuation rules, English uses the browser's built-in Intl.Segmenter. Pick whichever matches your input language.
+**What's the difference between the four splitting modes?** "By Symbol" cuts at delimiters alone; "By Length" cuts into fixed-size blocks (default 5000) and optionally snaps the boundaries to a delimiter; "Chinese Paragraph" / "By Sentence" run language-aware sentence detection — Chinese uses punctuation rules, By Sentence uses the browser's built-in Intl.Segmenter for the selected text language. Text without usable sentence punctuation may stay in one segment.
 
 **Do the two delimiter fields do the same thing?** No — each mode has its own field and they are independent. **By Symbol** uses the *delimiter* to decide where to cut (every Nth one). **By Length** uses the optional *alignment delimiter* only to snap the boundaries of a length-based chunk; leave it empty and the text is hard-chunked.
 

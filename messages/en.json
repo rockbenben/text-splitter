@@ -107,12 +107,12 @@
     "showAnyway": "Show anyway",
     "processTextError": "Error processing text: {error}",
     "zipExported": "Exported as ZIP: {count} → {fileName}",
-    "clientDescription": "Split long text by delimiter, character count, Chinese paragraph, or English sentence. Export as one file or one file per segment.",
+    "clientDescription": "Split long text by delimiter, length, or sentence. Export the result as one file or as separate segments.",
     "noExportableText": "No exportable content detected, please check input",
     "splitCharacterCount": "Split char count",
     "exportFileName": "Export filename",
     "customSplitSymbol": "Separators",
-    "symbolNoMatch": "None of the separators appear in the text, so nothing was split. Use punctuation that matches your language, or switch to “Chinese paragraph” or “English paragraph”",
+    "symbolNoMatch": "No matching separators. Try the punctuation used in your text, or switch to “By sentence”.",
     "chineseEndingSymbol": "CJK (Chinese/Japanese/Korean)",
     "englishEndingSymbol": "English/Latin",
     "splitBySymbol": "Split by symbol",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Chunk text into blocks of a character count. If you fill delimiters below, boundaries snap to the nearest one so sentences aren't cut mid-way.",
     "splitByChineseParagraph": "Chinese paragraph",
     "splitByChineseParagraphTooltip": "Detect boundaries by Chinese punctuation and paragraph rules, then split",
-    "splitByEnglishParagraph": "English paragraph",
+    "splitBySentence": "Split by sentence",
     "modeSymbol": "Symbol",
     "modeLength": "Length",
     "modeChinese": "Chinese",
-    "modeEnglish": "English",
-    "splitByEnglishParagraphTooltip": "Split into English sentences via NLP, one per line",
+    "modeSentences": "By sentence",
+    "sentenceLanguage": "Text language",
+    "sentencesPerSegment": "Sentences per paragraph",
+    "splitBySentenceHint": "Detect sentences in the source language and group them into paragraphs",
     "splitText": "Split text",
     "segment": "Segment",
     "textSplit": "Split complete",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "How do I choose among the four split modes, and what does 'separators per segment' do?",
-          "a": "Symbol mode cuts at the delimiters you type, every N of them: set 'separators per segment' to 1 for one sentence per segment, or 3 to merge three sentences — handy for fixed-size chunks. Length mode cuts by character count; add a delimiter and the cut backs up to the nearest one so sentences stay whole (newlines become spaces first). Chinese and English modes detect sentence boundaries by language rules, one sentence per line — ideal for sentence-by-sentence translation or subtitle drafts."
+          "a": "Symbol mode cuts after the specified number of delimiters. Length mode cuts by character count. Chinese mode applies Chinese paragraph rules. In “By sentence”, choose the text language and how many sentences to group."
         },
         {
           "q": "Can I merge the segments back into one text? What is the difference between the three result buttons?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Four split modes: by delimiter, by character count, Chinese sentences, English sentences",
+        "Multilingual sentence detection with an adjustable number of sentences per paragraph",
         "'Separators per segment' merges adjacent sentences into one chunk to control granularity",
         "Character-count cuts snap to the nearest delimiter so sentences are never cut mid-way",
         "Copy or export the merged text; the merge separator supports \\n and \\t escapes",

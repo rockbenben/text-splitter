@@ -107,12 +107,12 @@
     "showAnyway": "仍要顯示",
     "processTextError": "處理文字時發生錯誤：{error}",
     "zipExported": "已匯出 ZIP：{count} → {fileName}",
-    "clientDescription": "支援依分隔符號、字元數、中文段落或英文句子拆分長文字，可合併匯出或逐段匯出。",
+    "clientDescription": "按符號、長度或句子分割長文字，支援合併或分段匯出。",
     "noExportableText": "未檢測到可匯出內容，請檢查輸入",
     "splitCharacterCount": "分割字元數",
     "exportFileName": "匯出檔案名",
     "customSplitSymbol": "分隔符",
-    "symbolNoMatch": "分隔符未在文字中出現，本次未做切分。請改用該語言的句末標點，或換用「中文分段」「英文分段」模式",
+    "symbolNoMatch": "原文找不到相符的分隔符號。請試試原文使用的標點，或切換至「按句分段」。",
     "chineseEndingSymbol": "中日韓",
     "englishEndingSymbol": "英文/拉丁",
     "splitBySymbol": "按符號分割",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "按字元數把文字切成塊。若下方填入分隔符，切點會自動對齊到最近的分隔符，避免句子被截斷。",
     "splitByChineseParagraph": "中文分段",
     "splitByChineseParagraphTooltip": "依中文標點與段落規則辨識邊界後切分",
-    "splitByEnglishParagraph": "英文分段",
+    "splitBySentence": "按句分段",
     "modeSymbol": "符號",
     "modeLength": "長度",
     "modeChinese": "中文",
-    "modeEnglish": "英文",
-    "splitByEnglishParagraphTooltip": "以 NLP 依英文句子切分，每句一行",
+    "modeSentences": "按句分段",
+    "sentenceLanguage": "原文語言",
+    "sentencesPerSegment": "每段句數",
+    "splitBySentenceHint": "依原文語言辨識句子，再按指定句數分段",
     "splitText": "開始分割",
     "segment": "段",
     "textSplit": "分割完成",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "四種拆分模式怎麼選？「每段分隔符數」是做什麼的？",
-          "a": "「符號」按你填的分隔符切分，每累計 N 個分隔符切一刀：「每段分隔符數」填 1 就是一句一段，填 3 就是三句合成一段，適合把長文壓成固定粒度的區塊。「長度」按字元數切塊，若同時填了分隔符，切點會自動回退到最近的分隔符，避免句子被攔腰截斷（該模式會先把換行統一成空格）。「中文」「英文」按語言規則識別句子邊界，一句一行，適合逐句翻譯或整理字幕稿。"
+          "a": "「符號」按設定的分隔符號數量分割；「長度」按字元數分割；「中文」按中文排版規則分段；「按句分段」可選擇原文語言和每段句數。"
         },
         {
           "q": "拆分後還能合併回一整份文字嗎？三個結果按鈕有什麼區別？",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "四種拆分模式：按分隔符、按字元數、中文整句、英文整句",
+        "支援多語言按句分段，可設定每段句數",
         "「每段分隔符數」可把相鄰多句合併為一段，控制分塊粒度",
         "按字元數切分時切點自動對齊分隔符，句子不被截斷",
         "結果可複製或匯出為合併文字，合併分隔符支援 \\n、\\t 等轉義",

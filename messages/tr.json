@@ -107,12 +107,12 @@
     "showAnyway": "Yine de göster",
     "processTextError": "Metin işlenirken hata: {error}",
     "zipExported": "ZIP olarak dışa aktarıldı: {count} → {fileName}",
-    "clientDescription": "Uzun metni ayırıcıya, karakter sayısına, Çince paragraflara veya İngilizce cümlelere göre bölün. Tek dosya olarak ya da her parçayı ayrı ayrı dışa aktarın.",
+    "clientDescription": "Uzun metni ayırıcıya, uzunluğa veya cümleye göre bölün. Tek dosya ya da ayrı bölümler olarak dışa aktarın.",
     "noExportableText": "Dışa aktarılabilir içerik algılanmadı, girişi kontrol edin",
     "splitCharacterCount": "Bölüm Başına Karakter",
     "exportFileName": "Dışa Aktarma Dosya Adı",
     "customSplitSymbol": "Ayırıcılar",
-    "symbolNoMatch": "Ayırıcıların hiçbiri metinde geçmiyor, bu yüzden bölme yapılmadı. Kendi dilinizin noktalama işaretlerini kullanın ya da «Çince Paragraf» veya «İngilizce Paragraf» moduna geçin",
+    "symbolNoMatch": "Eşleşen ayırıcı yok. Metindeki noktalama işaretlerini kullanın veya “Cümleye göre” moduna geçin.",
     "chineseEndingSymbol": "CJK (Çince/Japonca/Korece)",
     "englishEndingSymbol": "İngilizce/Latin",
     "splitBySymbol": "Sembole Göre Böl",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Metni karakter sayısına göre bloklara böler. Aşağıya ayırıcı girerseniz kesim noktaları en yakın ayırıcıya hizalanır ve cümleler ortadan kesilmez.",
     "splitByChineseParagraph": "Çince Paragraf",
     "splitByChineseParagraphTooltip": "Sınırları Çince noktalama ve paragraf kurallarına göre algılayıp böler",
-    "splitByEnglishParagraph": "İngilizce Paragraf",
+    "splitBySentence": "Cümleye göre böl",
     "modeSymbol": "Simge",
     "modeLength": "Uzunluk",
     "modeChinese": "Çince",
-    "modeEnglish": "İngilizce",
-    "splitByEnglishParagraphTooltip": "NLP ile İngilizce cümlelere böler, her satıra bir cümle",
+    "modeSentences": "Cümleye göre",
+    "sentenceLanguage": "Metin dili",
+    "sentencesPerSegment": "Paragraf başına cümle sayısı",
+    "splitBySentenceHint": "Cümleleri metnin diline göre belirleyip paragraflar halinde gruplayın",
     "splitText": "Böl",
     "segment": "Bölüm",
     "textSplit": "Bölme Tamamlandı",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Dört mod arasında nasıl seçim yaparım ve «bölüm başına ayırıcı» ne işe yarar?",
-          "a": "Sembol modu yazdığınız ayırıcılarda, her N ayırıcıda bir keser: 1 dediğinizde her cümle bir bölüm, 3 dediğinizde üç cümle tek bölüm olur — uzun metni eşit boyutlu bloklara sıkıştırmak için elverişlidir. Uzunluk modu karakter sayısına göre keser; ayırıcı da doluysa kesme noktası en yakın ayırıcıya geri çekilir, böylece cümle ortadan bölünmez (bu mod önce satır sonlarını boşluğa çevirir). Çince ve İngilizce modları cümle sınırlarını dil kurallarına göre bulur, satır başına bir cümle — cümle cümle çeviri veya altyazı taslağı için idealdir."
+          "a": "Ayırıcı modu belirtilen ayırıcı sayısından sonra, uzunluk modu karakter sayısına göre böler. Çince modu Çince paragraf kurallarını uygular. “Cümleye göre” modunda metin dilini ve paragraf başına cümle sayısını seçin."
         },
         {
           "q": "Bölümleri tekrar tek metne birleştirebilir miyim? Üç sonuç düğmesi arasındaki fark ne?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Dört mod: ayırıcıya göre, karakter sayısına göre, Çince cümle, İngilizce cümle",
+        "Birden çok dilde cümle algılama ve ayarlanabilir paragraf başına cümle sayısı",
         "«Bölüm başına ayırıcı» komşu cümleleri birleştirerek bölüm boyutunu ayarlar",
         "Karakter sayısına göre keserken kesme noktası en yakın ayırıcıya hizalanır",
         "Birleştirilmiş metni kopyala veya dışa aktar; ayıraç \\n ve \\t destekler",

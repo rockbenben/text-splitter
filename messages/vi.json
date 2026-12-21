@@ -107,12 +107,12 @@
     "showAnyway": "Vẫn hiển thị",
     "processTextError": "Lỗi khi xử lý văn bản: {error}",
     "zipExported": "Đã xuất ZIP: {count} → {fileName}",
-    "clientDescription": "Chia văn bản dài theo dấu phân cách, số ký tự, đoạn tiếng Trung hoặc câu tiếng Anh. Xuất chung một tệp hoặc xuất riêng từng đoạn.",
+    "clientDescription": "Chia văn bản dài theo dấu phân cách, độ dài hoặc câu. Xuất thành một tệp hoặc nhiều phần riêng.",
     "noExportableText": "Không phát hiện nội dung có thể xuất, kiểm tra đầu vào",
     "splitCharacterCount": "Ký tự mỗi đoạn",
     "exportFileName": "Tên tệp xuất",
     "customSplitSymbol": "Dấu phân cách",
-    "symbolNoMatch": "Không có dấu phân tách nào xuất hiện trong văn bản nên chưa chia được. Hãy dùng dấu câu của ngôn ngữ đó hoặc chuyển sang chế độ «Đoạn văn tiếng Trung» hoặc «Đoạn văn tiếng Anh»",
+    "symbolNoMatch": "Không tìm thấy dấu phân cách phù hợp. Thử dùng dấu câu có trong văn bản hoặc chuyển sang «Theo câu».",
     "chineseEndingSymbol": "CJK (Trung/Nhật/Hàn)",
     "englishEndingSymbol": "Tiếng Anh/Latin",
     "splitBySymbol": "Chia theo ký hiệu",
@@ -122,12 +122,14 @@
     "splitByLengthHint": "Chia văn bản thành các khối theo số ký tự. Nếu điền dấu phân cách bên dưới, điểm cắt sẽ căn về dấu gần nhất để câu không bị cắt giữa chừng.",
     "splitByChineseParagraph": "Đoạn văn tiếng Trung",
     "splitByChineseParagraphTooltip": "Nhận diện ranh giới theo dấu câu và quy tắc đoạn văn tiếng Trung rồi cắt",
-    "splitByEnglishParagraph": "Đoạn văn tiếng Anh",
+    "splitBySentence": "Chia theo câu",
     "modeSymbol": "Ký hiệu",
     "modeLength": "Độ dài",
     "modeChinese": "Tiếng Trung",
-    "modeEnglish": "Tiếng Anh",
-    "splitByEnglishParagraphTooltip": "Cắt thành câu tiếng Anh bằng NLP, mỗi câu một dòng",
+    "modeSentences": "Theo câu",
+    "sentenceLanguage": "Ngôn ngữ văn bản",
+    "sentencesPerSegment": "Số câu mỗi đoạn",
+    "splitBySentenceHint": "Nhận diện câu theo ngôn ngữ văn bản và nhóm chúng thành các đoạn",
     "splitText": "Chia",
     "segment": "Đoạn",
     "textSplit": "Chia hoàn tất",
@@ -169,7 +171,7 @@
       "faq": [
         {
           "q": "Chọn chế độ nào trong bốn chế độ, và «số dấu mỗi đoạn» dùng để làm gì?",
-          "a": "Chế độ Ký hiệu cắt tại các dấu bạn nhập, cứ mỗi N dấu cắt một lần: đặt 1 thì mỗi câu một đoạn, đặt 3 thì ba câu gộp thành một đoạn, tiện khi cần nén văn bản dài thành các khối đều nhau. Chế độ Độ dài cắt theo số ký tự; nếu có nhập dấu phân tách, điểm cắt sẽ lùi về dấu gần nhất để câu không bị đứt (chế độ này chuyển các dấu xuống dòng thành khoảng trắng trước). Chế độ Tiếng Trung và Tiếng Anh nhận diện ranh giới câu theo quy tắc ngôn ngữ, mỗi câu một dòng — hợp cho dịch từng câu hoặc soạn phụ đề."
+          "a": "Chế độ dấu phân cách cắt sau số lượng dấu đã đặt; chế độ độ dài cắt theo số ký tự. Chế độ tiếng Trung dùng quy tắc chia đoạn tiếng Trung. Ở chế độ «Theo câu», chọn ngôn ngữ văn bản và số câu mỗi đoạn."
         },
         {
           "q": "Sau khi chia có gộp lại thành một văn bản được không? Ba nút kết quả khác nhau thế nào?",
@@ -185,7 +187,7 @@
         }
       ],
       "features": [
-        "Bốn chế độ: theo dấu phân tách, theo số ký tự, câu tiếng Trung, câu tiếng Anh",
+        "Nhận diện câu đa ngôn ngữ và tùy chỉnh số câu mỗi đoạn",
         "«Số dấu mỗi đoạn» gộp các câu liền kề để điều chỉnh độ lớn mỗi đoạn",
         "Khi cắt theo số ký tự, điểm cắt tự canh về dấu phân tách gần nhất",
         "Sao chép hoặc xuất văn bản gộp; dấu phân tách gộp hỗ trợ \\n và \\t",
