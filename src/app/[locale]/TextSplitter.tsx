@@ -1,7 +1,10 @@
 "use client";
 
+import { useComputation } from "@/app/hooks/useComputation";
+import { run, type SplitMode } from "./task";
+
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
-import { App, Button, Input, InputNumber, Spin, Switch, Tooltip } from "antd";
+import { App, Button, Input, InputNumber, Switch, Tooltip } from "antd";
 import { QuestionCircleOutlined, ScissorOutlined } from "@ant-design/icons";
 import { useLockExportFolder } from "@/app/components/ExportFolder";
 import SplitResults, { type ExportTarget } from "./SplitResults";
@@ -12,23 +15,19 @@ import useFileUpload from "@/app/hooks/useFileUpload";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { useResetOnSourceChange } from "@/app/hooks/useResetOnSourceChange";
 import { useTextStats } from "@/app/hooks/useTextStats";
-import { getFileTypePresetConfig, parseEscapeChars, parseSpaceSeparatedItems, splitChineseParagraph } from "@/app/utils";
-import { splitByLength } from "./splitByLength";
-import { detectSentences, groupSentences, type LineMode } from "./splitSentences";
-import { CJK_SPLIT_SYMBOLS, LATIN_SPLIT_SYMBOLS, getDefaultSplitSymbols, splitBySymbolsOnly } from "./splitBySymbols";
+import { getFileTypePresetConfig, parseEscapeChars } from "@/app/utils";
+import type { LineMode } from "./splitSentences";
+import { CJK_SPLIT_SYMBOLS, LATIN_SPLIT_SYMBOLS, getDefaultSplitSymbols } from "./splitBySymbols";
 import styles from "./textSplitter.module.css";
 
 const uploadFileTypes = getFileTypePresetConfig("richText");
 
 const DEFAULT_MERGE_SEPARATOR = "\\n\\n";
-const EMPTY_SEGMENTS: string[] = [];
 const DEFAULT_LIMIT = 5000;
 const LENGTH_PRESETS = [1000, 2000, 5000, 10000] as const;
 const LINE_HINTS: Record<LineMode, string> = { merge: "lineMergeHint", paragraph: "lineParagraphHint", line: "lineEachHint" };
 const SENTENCE_PRESETS = [1, 3, 5, 9, 10] as const;
 export { ZIP_THRESHOLD } from "./SplitResults";
-
-type SplitMode = "symbol" | "count" | "en-paragraph" | "cn-paragraph";
 
 const SPLIT_MODES: { value: SplitMode; labelKey: string; hintKey: string; actionKey: string }[] = [
   { value: "symbol", labelKey: "modeSymbol", hintKey: "splitBySymbolHint", actionKey: "splitBySymbol" },
@@ -44,7 +43,7 @@ const TextSplitter = () => {
   const { message } = App.useApp();
   const fieldId = useId();
 
-  const [run, setRun] = useState<string[] | "sentences" | null>(null);
+  const [started, setStarted] = useState(false);
   const [limit, setLimit] = useLocalStorage<number | null>("text-splitter-limit", DEFAULT_LIMIT);
   const [customFileName, setCustomFileName] = useLocalStorage("text-splitter-customFileName", "");
 
@@ -69,22 +68,28 @@ const TextSplitter = () => {
   const [revealTick, setRevealTick] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  const clearResults = () => setRun(null);
+  const clearResults = () => setStarted(false);
   useResetOnSourceChange(sourceText, clearResults);
   const splitKey =
     activeMode === "symbol" ? [activeMode, splitSymbols, symbolInterval] :
     activeMode === "count" ? [activeMode, limit, alignSymbols] : [activeMode];
   useResetOnSourceChange(JSON.stringify(splitKey), clearResults);
 
-  const sentenceSource = run === "sentences" ? sourceText : "";
-  const detected = useMemo(() => sentenceSource ? detectSentences(sentenceSource, lineMode) : null, [sentenceSource, lineMode]);
   const activeSentences = sentencesPerSegment ?? 1;
-  const grouped = useMemo(() => detected && groupSentences(detected, activeSentences), [detected, activeSentences]);
-  const segments = grouped?.texts ?? (Array.isArray(run) ? run : EMPTY_SEGMENTS);
+  const request = useMemo(() => ({
+    source: started ? sourceText : "", mode: activeMode, revealTick,
+    symbols: splitSymbols || defaultSplitSymbols, interval: symbolInterval ?? 1,
+    limit: limit || DEFAULT_LIMIT, alignSymbols, lineMode, activeSentences,
+  }), [started, sourceText, activeMode, revealTick, splitSymbols, defaultSplitSymbols, symbolInterval, limit, alignSymbols, lineMode, activeSentences]);
+  const { data: { grouped, segments, noMatch }, notice, pending } = useComputation("split", run, request);
   const exportFile = resolveSplitExport(customFileName, multipleFiles[0]?.name, exportChoice);
 
+  const announced = useRef(0);
   useEffect(() => {
-    if (revealTick === 0) return;
+    if (!started || notice || announced.current === revealTick) return;
+    announced.current = revealTick;
+    if (noMatch) message.warning(tSplitter("symbolNoMatch"), 8);
+    else message.success(tSplitter("textSplit"));
     const frame = requestAnimationFrame(() => {
       const el = resultRef.current;
       if (!el) return;
@@ -95,14 +100,7 @@ const TextSplitter = () => {
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [revealTick]);
-
-  const updateResults = (result: string[] | "sentences", noMatch = false) => {
-    setRun(result);
-    setRevealTick((tick) => tick + 1);
-    if (noMatch) message.warning(tSplitter("symbolNoMatch"), 8);
-    else message.success(tSplitter("textSplit"));
-  };
+  }, [revealTick, started, notice, noMatch, message, tSplitter]);
 
   const handleRunSplit = () => {
     if (locked) return;
@@ -112,29 +110,8 @@ const TextSplitter = () => {
       return;
     }
 
-    if (activeMode === "symbol") {
-      const symbols = parseSpaceSeparatedItems(splitSymbols || defaultSplitSymbols);
-      const units = splitBySymbolsOnly(sourceText, symbols, symbolInterval ?? 1);
-      updateResults(units, !symbols.some((symbol) => sourceText.includes(symbol)));
-      return;
-    }
-
-    if (activeMode === "count") {
-      updateResults(splitByLength(sourceText, limit || DEFAULT_LIMIT, parseSpaceSeparatedItems(alignSymbols)));
-      return;
-    }
-
-    if (activeMode === "en-paragraph") {
-      updateResults("sentences");
-      return;
-    }
-
-    updateResults(
-      splitChineseParagraph(sourceText)
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-    );
+    setStarted(true);
+    setRevealTick((tick) => tick + 1);
   };
 
   const activeModeMeta = SPLIT_MODES.find((m) => m.value === activeMode) ?? SPLIT_MODES[0];
@@ -185,7 +162,7 @@ const TextSplitter = () => {
   };
 
   return (
-    <Spin spinning={isFileProcessing} description={t("pleaseWait")} size="large">
+    <div aria-busy={isFileProcessing || undefined}>
       <div className={styles.workspace}>
         <UploadSourceCard
           upload={upload}
@@ -193,7 +170,7 @@ const TextSplitter = () => {
           fileTypes={uploadFileTypes}
           formatsHint={uploadFileTypes.formatLabel({ maxVisible: 5 })}
           textDirection="auto"
-          locked={locked}
+          locked={exporting !== null}
           onClear={clearResults}
           onSourceChange={clearResults}
         />
@@ -348,7 +325,7 @@ const TextSplitter = () => {
                 disabled={locked}
                 icon={<ScissorOutlined aria-hidden />}
                 aria-label={tSplitter(activeModeMeta.actionKey)}
-                onClick={handleRunSplit}>
+                loading={pending} onClick={handleRunSplit}>
                 {tSplitter(activeModeMeta.actionKey)}
               </Button>
             </div>
@@ -403,6 +380,7 @@ const TextSplitter = () => {
           </details>
         </section>
 
+        {notice}
         {segments.length > 0 && (
           <section ref={resultRef} className={styles.resultSection} aria-label={t("result")}>
             <SplitResults
@@ -421,7 +399,7 @@ const TextSplitter = () => {
           </section>
         )}
       </div>
-    </Spin>
+    </div>
   );
 };
 
