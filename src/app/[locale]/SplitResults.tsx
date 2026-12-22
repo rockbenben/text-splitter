@@ -11,6 +11,9 @@ import {
   UpOutlined,
 } from "@ant-design/icons";
 import { useTranslations } from "next-intl";
+import { runOutput } from "@/app/lib/output";
+import { shouldExportInWorker, getTextPreview, MAX_SPLIT_CARDS, MAX_CHAR_LENGTH, PREVIEW_CHARS } from "@/app/lib/largeTextPolicy";
+import { truncate } from "@/app/utils/textUtils";
 import { useCopyToClipboard } from "@/app/hooks/useCopyToClipboard";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { AUTO_ZIP_COUNT, buildBatchZip } from "@/app/lib/buildBatchZip";
@@ -51,7 +54,7 @@ export default function SplitResults({
   const [showExport, setShowExport] = useState(false);
   const exportId = useId();
   const [showLarge, setShowLarge] = useState(false);
-  const autoHide = segments.length > 500 && !showLarge;
+  const autoHide = segments.length > MAX_SPLIT_CARDS && !showLarge;
 
   const segmentStats = useMemo(() => {
     if (segments.length === 0) return null;
@@ -67,9 +70,38 @@ export default function SplitResults({
     return {
       min,
       max,
+      total,
       avg: Math.round(total / segments.length),
     };
   }, [segments]);
+
+  // A small number of very long segments bypasses the 500-card guard.
+  const longSegments = (segmentStats?.total ?? 0) > MAX_CHAR_LENGTH;
+  const cardLimit = Math.min(PREVIEW_CHARS, Math.floor(MAX_CHAR_LENGTH / Math.max(1, segments.length)));
+  const cardPreviews = useMemo(() => {
+    if (hideResults || autoHide || viewMode === "full") return null;
+    return segments.map((text) => {
+      const { displayText } = getTextPreview(text);
+      return longSegments ? truncate(displayText, cardLimit) : displayText;
+    });
+  }, [hideResults, autoHide, viewMode, segments, longSegments, cardLimit]);
+  const fullPreview = useMemo(() => {
+    if (hideResults || autoHide || viewMode !== "full") return null;
+    // One character past the limit is sufficient to detect truncation.
+    const parts: string[] = [];
+    let remaining = MAX_CHAR_LENGTH + 1;
+    for (const text of segments) {
+      if (parts.length) {
+        parts.push(separator.slice(0, remaining));
+        remaining -= separator.length;
+        if (remaining <= 0) break;
+      }
+      parts.push(text.slice(0, remaining));
+      remaining -= text.length;
+      if (remaining <= 0) break;
+    }
+    return getTextPreview(parts.join(""));
+  }, [hideResults, autoHide, viewMode, segments, separator]);
 
   const handleCopy = async (text: string, index: number) => {
     await copyToClipboard(text, `#${index + 1} `);
@@ -77,7 +109,15 @@ export default function SplitResults({
   };
 
   const { base, ext, format, autoExt } = exportFile;
-  const encode = (texts: string[]) => encodeSplitExport(texts, format, separator);
+  const large = shouldExportInWorker((segmentStats?.total ?? 0) + Math.max(0, segments.length - 1) * separator.length, segments.length);
+  const saveTexts = async (texts: string[], name: string) => {
+    const type = SPLITTER_FORMATS[format];
+    const background = texts === segments ? large : shouldExportInWorker(texts[0].length);
+    const content = background
+      ? await runOutput({ name: "encode", texts, format, separator, type })
+      : encodeSplitExport(texts, format, separator);
+    return downloadFile(content, name, type);
+  };
   const mergedName = `${base || "split_text_all"}.${ext}`;
   const zipName = `${base || "split_text"}_split_files.zip`;
   const segmentName = (index: number) =>
@@ -90,14 +130,14 @@ export default function SplitResults({
   const remainingIndexes = () => pending ?? segments.map((_, i) => i);
   const describe = (written: Awaited<ReturnType<typeof downloadFile>>) =>
     written.dir ? describeExport(t, written) : t("browserDownloadRequested", { fileName: written.fileName });
-  const saveSegment = (index: number) => downloadFile(encode([segments[index]]), segmentName(index), SPLITTER_FORMATS[format]);
+  const saveSegment = (index: number) => saveTexts([segments[index]], segmentName(index));
 
   const handleExport = async (target: ExportTarget) => {
     if (busy) return;
     setExporting(target);
     try {
       if (target === "zip") {
-        const blob = await buildBatchZip(segments.map((text, index) => ({ name: segmentName(index), content: encode([text]) })));
+        const blob = await buildBatchZip(segments.map((text, index) => ({ name: segmentName(index), content: text })), format);
         const written = await downloadFile(blob, zipName);
         setRetry(null);
         message.success(describe(written), 5);
@@ -120,7 +160,7 @@ export default function SplitResults({
         message.success(<div>{saved.map((label, i) => <div key={i}>{label}</div>)}</div>, 5);
       } else {
         const written = target === "merged"
-          ? await downloadFile(encode(segments), mergedName, SPLITTER_FORMATS[format])
+          ? await saveTexts(segments, mergedName)
           : await saveSegment(target);
         if (typeof target === "number" && (pending || zipFailed)) {
           const indexes = remainingIndexes().filter((i) => i !== target);
@@ -203,7 +243,7 @@ export default function SplitResults({
             />
           )}
           <Tooltip title={tSplitter("copyMergedTextTooltip")}>
-            <Button size="small" icon={<CopyOutlined aria-hidden />} onClick={() => void copyToClipboard(segments.join(separator))}>
+            <Button size="small" icon={<CopyOutlined aria-hidden />} onClick={() => void copyToClipboard(large ? { texts: segments, separator } : segments.join(separator))}>
               {tSplitter("copyMergedText")}
             </Button>
           </Tooltip>
@@ -276,6 +316,9 @@ export default function SplitResults({
       {grouped?.total === 1 && segments[0].length > 100 && (
         <Alert type="info" showIcon title={tSplitter("singleSentenceHint")} />
       )}
+      {!hideResults && !autoHide && (fullPreview?.isTooLong ?? cardPreviews?.some((text, index) => text !== segments[index])) && (
+        <Alert type="info" showIcon title={t("readOnlyModeTooltip")} />
+      )}
       {hideResults ? (
         <Alert
           type="info"
@@ -299,7 +342,7 @@ export default function SplitResults({
           }
         />
       ) : viewMode === "full" ? (
-        <div data-view="full" dir="auto" className={styles.fullText}>{segments.join(separator)}</div>
+        <div data-view="full" dir="auto" className={styles.fullText}>{fullPreview?.displayText}</div>
       ) : (
         <div data-view={viewMode} className={viewMode === "list" ? styles.segList : styles.segGrid}>
           {segments.map((text, index) => {
@@ -349,7 +392,7 @@ export default function SplitResults({
                     style={{ unicodeBidi: "plaintext" }}
                     ellipsis={{ rows: viewMode === "list" ? 4 : 6, expandable: true, symbol: t("expand") }}
                     className={styles.segText}>
-                    {text}
+                    {cardPreviews?.[index]}
                   </Paragraph>
                 </div>
               </article>
